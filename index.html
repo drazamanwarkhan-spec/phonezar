@@ -23,7 +23,8 @@ a{color:var(--link);text-decoration:none;cursor:pointer}
 .card{background:var(--card);padding:18px}
 .wrap{max-width:1500px;margin:0 auto}
 .hide{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important;scroll-behavior:auto!important}.slide img,.bidb,.slide .btn,.band2 g{animation:none!important}.slide.act h2,.slide.act p,.slide.act .btn{animation:fadeIn .6s both!important}.rv{transform:none!important}.pc:hover,.cards .card:hover,.svc a:hover,.rtile:hover,.btn:hover{transform:none!important}.pc:hover .im img{transform:none!important}}
 </style>
 </head>
 <body>
@@ -250,10 +251,10 @@ footer{background:var(--nav2);color:#ddd;margin-top:30px;font-size:14px}
 @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sky{0%{background-position:0 0}100%{background-position:400px 0}}
 .slide img{animation:floatY 4.5s ease-in-out infinite}
-.slide h2,.slide p,.slide .btn{opacity:0;animation:rise .7s ease forwards}.slide p{animation-delay:.15s}.slide .btn{animation-delay:.3s;animation-name:rise}
-.slide .btn{animation:rise .7s .3s ease forwards,pulse 2s 1.2s infinite}
+.slide.act h2{animation:rise .7s ease both}.slide.act p{animation:rise .7s .15s ease both}
+.slide.act .btn{animation:rise .7s .3s ease both,pulse 2s 1.2s infinite}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff5 0 2px,transparent 3px) 0 0/80px 80px,radial-gradient(circle at 60% 70%,#fff4 0 1.5px,transparent 2.5px) 0 0/120px 120px;animation:sky 30s linear infinite;pointer-events:none}
-.rv{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(30px)}.rv.in{animation:rise .6s ease both;animation-delay:var(--d,0s);opacity:1;transform:none}
 .pc{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}.pc:hover{transform:translateY(-6px);box-shadow:0 12px 26px #0002}
 .pc .im img{transition:transform .4s ease}.pc:hover .im img{transform:scale(1.08) rotate(-2deg)}
 .tag{background-image:linear-gradient(110deg,transparent 30%,#fff6 50%,transparent 70%);background-size:200% 100%;animation:shine 2.6s linear infinite}
@@ -401,6 +402,8 @@ const HERO=[['Latest flagships are here','Pre-order the newest iPhone, Galaxy an
 $('#slides').innerHTML=HERO.map(h=>`<div class="slide"><div><h2>${h[0]}</h2><p>${h[1]}</p><button class="btn" data-go="${h[5]}">${({valuation:'Get my valuation',repair:'Book a repair'})[h[5]]||'Shop now'}</button></div><img alt="" src="${phoneSVG(h[2],h[3],h[4])}" style="width:100%;height:clamp(150px,26vw,330px)"></div>`).join('');
 const sl=$('#slides');const step=d=>{const w=sl.clientWidth,i=Math.round(sl.scrollLeft/w);sl.scrollTo({left:((i+d+HERO.length)%HERO.length)*w,behavior:'smooth'})};
 $('#hl').onclick=()=>step(-1);$('#hr').onclick=()=>step(1);
+const sio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('act',en.isIntersecting)),{root:sl,threshold:.6}):null;
+$$('.slide').forEach((x,i)=>sio?sio.observe(x):i===0&&x.classList.add('act'));if(!sio)$$('.slide').forEach(x=>x.classList.add('act'));
 const auto=setInterval(()=>{if(!$('#v-home').classList.contains('hide')&&!document.hidden)step(1)},6000);
 sl.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;if(v==='valuation'||v==='repair')location.hash=v;else{F.cond=[v];syncF();renderGrid();$('#grid').scrollIntoView({behavior:'smooth'})}});
 
@@ -657,10 +660,4 @@ function route(){
  const h=location.hash.slice(1)||'home',views=['home','product','cart','orders','account','sell','business','prices','repair','valuation','staff'];
  const v=h.startsWith('p-')?'product':views.includes(h)?h:'home';
  views.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
- if(v==='product')renderProduct(h.slice(2));else{({cart:renderCart,orders:renderOrders,account:renderAccount,sell:renderSell,business:renderBusiness,prices:renderPrices,repair:renderRepair,valuation:renderValuation,staff:renderStaff,home:homeCards})[v]();if(v!=='home')scrollTo(0,0)}
-}
-addEventListener('hashchange',route);
-/* if a photo file is missing, fall back to the drawn phone */
-document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||im.dataset.fb)return;im.dataset.fb=1;const p=all().find(x=>x.img===im.getAttribute('src'));if(p&&p.svg)im.src=p.svg},true);
-/* animations: scroll reveal, view fade, cart bounce */
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');
+ if(v==='product')renderProduct(h.slice(2));else{({cart:renderCart,orders:renderOrders,account:renderAccount,sell:renderSell,business:renderBusiness,prices:renderPri
