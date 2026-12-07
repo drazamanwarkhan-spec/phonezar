@@ -217,8 +217,8 @@ main{max-width:1500px;margin:0 auto}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .slot{position:relative;border:2px dashed #aab;border-radius:8px;height:130px;display:grid;place-items:center;text-align:center;cursor:pointer;background:#fafbfc;overflow:hidden;font-size:13px;color:var(--mut)}
 .slot:focus-within{outline:3px solid #ff9900}
-.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot input{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;cursor:pointer}
+.slot img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
 .slot.ok{border-style:solid;border-color:var(--grn)}.slot .lb{position:relative;z-index:1;background:#fffd;padding:2px 8px;border-radius:4px}
 .slot.ok .lb{position:absolute;bottom:6px;left:6px;font-size:12px;color:var(--ink)}
 .req{color:var(--red)}
@@ -253,7 +253,7 @@ footer{background:var(--nav2);color:#ddd;margin-top:30px;font-size:14px}
 .slide img{animation:floatY 4.5s ease-in-out infinite}
 .slide.act h2{animation:rise .7s ease both}.slide.act p{animation:rise .7s .15s ease both}
 .slide.act .btn{animation:rise .7s .3s ease both,pulse 2s 1.2s infinite}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff5 0 2px,transparent 3px) 0 0/80px 80px,radial-gradient(circle at 60% 70%,#fff4 0 1.5px,transparent 2.5px) 0 0/120px 120px;animation:sky 30s linear infinite;pointer-events:none}
+.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(circle at 20% 30%,#fff5 0 2px,transparent 3px) 0 0/80px 80px,radial-gradient(circle at 60% 70%,#fff4 0 1.5px,transparent 2.5px) 0 0/120px 120px;animation:sky 30s linear infinite;pointer-events:none}
 .rv{opacity:0;transform:translateY(30px)}.rv.in{animation:rise .6s ease both;animation-delay:var(--d,0s);opacity:1;transform:none}
 .pc{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}.pc:hover{transform:translateY(-6px);box-shadow:0 12px 26px #0002}
 .pc .im img{transition:transform .4s ease}.pc:hover .im img{transform:scale(1.08) rotate(-2deg)}
@@ -267,7 +267,7 @@ footer{background:var(--nav2);color:#ddd;margin-top:30px;font-size:14px}
 .logo i{display:inline-block;transition:transform .3s}.logo:hover i{transform:rotate(-8deg) scale(1.1)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#232f3e;color:#fff;padding:12px 18px;border-radius:8px;transition:transform .25s;z-index:50;max-width:90vw}
 .toast.on{transform:translateX(-50%)}
-.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:40;padding:12px}
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;background:#0008;display:grid;place-items:center;z-index:40;padding:12px}
 .modal .card{max-width:420px;width:100%;border-radius:8px}
 </style>
 <footer>
@@ -286,7 +286,7 @@ footer{background:var(--nav2);color:#ddd;margin-top:30px;font-size:14px}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pkr=n=>'Rs '+Math.round(n).toLocaleString('en-PK');
 const store={get(k,d){try{const v=localStorage.getItem('pz_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pz_'+k,JSON.stringify(v));return true}catch(e){return false}}};
 
@@ -387,7 +387,7 @@ let PO=store.get('prices',{}),BIDS=store.get('bids',{});
 const bidsOf=id=>(BIDS[id]||[]).slice().sort((a,b)=>b.amt-a.amt);
 const minBid=p=>{const t=bidsOf(p.id)[0];return t?t.amt+1000:Math.max(1000,p.minBid||Math.round(p.price*0.7/1000)*1000)};
 const bidOk=p=>p.bids!==false&&!p.sold;
-const withP=p=>PO[p.id]?{...p,price:PO[p.id].price,list:PO[p.id].list}:p;
+const withP=p=>PO[p.id]?Object.assign({},p,{price:PO[p.id].price,list:PO[p.id].list}):p;
 const all=()=>[...mine.filter(x=>x.active!==false),...SEED.map(withP),...ACC.map(withP)];
 const byId=id=>all().find(p=>p.id===id);
 const user=()=>users.find(u=>u.email===me)||null;
@@ -441,13 +441,13 @@ $('#srch').onsubmit=e=>{e.preventDefault();F.q=$('#sQ').value.trim();const c=$('
 const saveCart=()=>{store.set('cart',cart);$('#cartN').textContent=cart.reduce((a,c)=>a+c.q,0)};
 function addCart(id,q=1){const p=byId(id);if(!p)return;const c=cart.find(x=>x.id===id);const max=p.qty||1;if(c)c.q=Math.min(max,c.q+q);else cart.push({id,q:Math.min(max,q)});saveCart();const n=$('#cartN');n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');toast('Added to cart: '+p.name)}
 function renderCart(){
- const items=cart.map(c=>({...c,p:byId(c.id)})).filter(c=>c.p),sub=items.reduce((a,c)=>a+c.p.price*c.q,0),n=items.reduce((a,c)=>a+c.q,0);
+ const items=cart.map(c=>Object.assign({},c,{p:byId(c.id)})).filter(c=>c.p),sub=items.reduce((a,c)=>a+c.p.price*c.q,0),n=items.reduce((a,c)=>a+c.q,0);
  $('#v-cart').innerHTML=`<div class="cartg"><div class="card"><h1 style="font-weight:400;margin:0">Shopping Cart</h1>${items.length?items.map(c=>`<div class="ci"><div class="th"><img src="${esc(c.p.img)}" alt=""></div><div><a data-id="${esc(c.id)}" style="color:var(--ink);font-size:17px">${esc(title(c.p))}</a><div style="color:var(--grn);font-size:13px">In stock</div><div class="seller">${sellerLine(c.p)}${sBadge(c.p)}</div><div class="ctl"><select class="qty" data-cq="${esc(c.id)}">${Array.from({length:Math.min(10,c.p.qty||1)},(_,i)=>`<option ${i+1===c.q?'selected':''}>${i+1}</option>`).join('')}</select> | <a data-rm="${esc(c.id)}">Delete</a></div></div><div class="pr"><b>${pkr(c.p.price)}</b></div></div>`).join(''):'<p>Your cart is empty. <a href="#home">Continue shopping</a></p>'}<p style="text-align:right;font-size:18px">Subtotal (${n} item${n===1?'':'s'}): <b>${pkr(sub)}</b></p></div>
  <div class="card" style="align-self:start"><p style="color:var(--grn);font-size:13px">✓ Your order qualifies for FREE delivery.</p><p style="font-size:18px">Subtotal (${n} items): <b>${pkr(sub)}</b></p><button class="btn w" id="chk" ${items.length?'':'disabled'}>Proceed to checkout</button></div></div>`;
 }
 function checkout(){
  const u=user();if(!u){toast('Please sign in to check out');location.hash='account';return}
- const items=cart.map(c=>({...c,p:byId(c.id)})).filter(c=>c.p),sub=items.reduce((a,c)=>a+c.p.price*c.q,0);
+ const items=cart.map(c=>Object.assign({},c,{p:byId(c.id)})).filter(c=>c.p),sub=items.reduce((a,c)=>a+c.p.price*c.q,0);
  modal(`<h2 style="margin-top:0;font-weight:400">Checkout</h2><form id="cf"><div class="fld"><label for="ca">Delivery address</label><textarea id="ca" rows="2" required>${esc(u.address||'')}</textarea></div><div class="fld"><label for="cpay">Payment method</label><select id="cpay"><option>Cash on delivery</option><option>Debit / credit card</option><option>Bank transfer</option></select></div><p>Order total: <b>${pkr(sub)}</b></p><button class="btn o w">Place your order</button> <button type="button" class="btn g w" style="margin-top:8px" data-close>Cancel</button></form>`);
  $('#cf').onsubmit=e=>{e.preventDefault();orders.unshift({id:'PZ-'+Date.now().toString().slice(-8),at:Date.now(),by:u.email,items:items.map(c=>({id:c.id,name:c.p.brand+' '+c.p.name,q:c.q,price:c.p.price,seller:c.p.seller})),total:sub,pay:$('#cpay').value,addr:$('#ca').value});store.set('orders',orders);cart=[];saveCart();closeModal();location.hash='orders';toast('Order placed — thank you!')};
 }
@@ -602,10 +602,10 @@ function renderValuation(){
  if(!u)needLogin('valuation',v.firstElementChild,'Sign in to submit your phone for inspection and receive Phonezar\'s market value.');
  const form=()=>({brand:$('#vB').value,model:$('#vM').value.trim(),storage:+$('#vS').value,age:+$('#vA').value,cond:$('#vC').value,batt:+$('#vBt').value||0,pta:$('#vPta').checked,box:$('#vBox').checked,faults:$$('[name=vf]:checked').map(i=>i.value)});
  const est=()=>{const f=form(),e=vEst(f);$('#vEst').innerHTML=`Indicative estimate: <b>${pkr(e[0])} – ${pkr(e[1])}</b><div class="seller">${e[2]?'Based on current prices for this model.':'Model not in our price list yet — based on typical prices for this brand.'} Phonezar's final market value comes after photo inspection.</div>`};est();
- $('#vf').addEventListener('input',est);$('#vf').addEventListener('change',e=>{const sl=e.target.dataset&&e.target.dataset.slot;if(sl){$('#vErr').textContent=''}if(sl)readImgs(e.target.files,1,a=>{if(!a[0])return;ph[sl]=a[0];const box=$('#sl-'+sl);box.classList.add('ok');box.querySelector('img')?.remove();box.insertAdjacentHTML('afterbegin',`<img src="${a[0]}" alt="">`);box.querySelector('small').textContent='Tap to change'})});
+ $('#vf').addEventListener('input',est);$('#vf').addEventListener('change',e=>{const sl=e.target.dataset&&e.target.dataset.slot;if(sl){$('#vErr').textContent=''}if(sl)readImgs(e.target.files,1,a=>{if(!a[0])return;ph[sl]=a[0];const box=$('#sl-'+sl);box.classList.add('ok');{const oi=box.querySelector('img');if(oi)oi.remove()}box.insertAdjacentHTML('afterbegin',`<img src="${a[0]}" alt="">`);box.querySelector('small').textContent='Tap to change'})});
  $('#vf').onsubmit=e=>{e.preventDefault();const er=$('#vErr'),uu=user();if(!uu){try{sessionStorage.pzNext='valuation'}catch(x){}toast('Please sign in first');location.hash='account';return}
   const f=form();if(!f.model)return er.textContent='Enter your phone model.';const miss=SLOTS.filter(s=>s[2]&&!ph[s[0]]).map(s=>s[1]);if(miss.length)return er.textContent='Please add these photos: '+miss.join(', ')+'.';
-  const x={id:'VL-'+Date.now().toString().slice(-7),by:uu.email,name:uu.name,...f,note2:$('#vN').value.trim(),photos:SLOTS.filter(s=>ph[s[0]]).map(s=>({label:s[1],src:ph[s[0]]})),est:vEst(f).slice(0,2),status:'Under inspection',value:0,note:'',at:Date.now()};
+  const x=Object.assign({id:'VL-'+Date.now().toString().slice(-7),by:uu.email,name:uu.name},f,{note2:$('#vN').value.trim(),photos:SLOTS.filter(s=>ph[s[0]]).map(s=>({label:s[1],src:ph[s[0]]})),est:vEst(f).slice(0,2),status:'Under inspection',value:0,note:'',at:Date.now()});
   vals.unshift(x);if(!store.set('vals',vals)){vals.shift();return er.textContent='Your browser storage is full. Remove an old valuation or use smaller photos.'}toast('Sent for inspection — '+x.id);renderValuation();scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
 }
 document.addEventListener('click',e=>{
@@ -671,7 +671,7 @@ const reveal=()=>{$$('.pc:not(.rv):not([data-shown]),.cards .card:not(.rv):not([
 document.addEventListener('animationend',e=>{const t=e.target;if(t.classList&&t.classList.contains('rv')&&e.animationName==='rise'){t.classList.remove('rv','in');t.style.removeProperty('--d')}});
 const mo=new MutationObserver(reveal);mo.observe(document.body,{childList:true,subtree:true});
 addEventListener('hashchange',()=>{const v=$$('main,.page').find(x=>!x.classList.contains('hide'));if(v){v.classList.remove('vin');void v.offsetWidth;v.classList.add('vin')}});
-hdr();buildFilters();homeCards();renderGrid();route();reveal();
+[hdr,buildFilters,homeCards,renderGrid,route,reveal].forEach(fn=>{try{fn()}catch(err){console.error(err);const b=document.createElement('div');b.style.cssText='background:#fde8e8;color:#9b1c1c;padding:10px 16px;font-size:14px';b.textContent='Part of the page could not load ('+fn.name+': '+err.message+'). Please update your browser or send this message to support.';document.body.prepend(b)}});
 setInterval(()=>{$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&r.width)el.classList.add('in')})},1200);
 }
 </script>
