@@ -59,7 +59,7 @@ header{background:var(--nav);color:#fff;position:sticky;top:0;z-index:20}
   <a class="hl cart" href="#cart"><svg width="38" height="30" viewBox="0 0 38 30"><path d="M2 3h6l4 17h20l4-12H11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="26" r="2.4" fill="#fff"/><circle cx="29" cy="26" r="2.4" fill="#fff"/></svg><span id="cartN">0</span><b>Cart</b></a>
  </div>
  <nav class="sub">
-  <a href="#home">☰ All</a><a data-f="deals">Today's Deals</a><a data-f="new">New Phones</a><a data-f="used">Used Phones</a><a data-f="refurb">Refurbished</a><a data-b="Apple">Apple</a><a data-b="Samsung">Samsung</a><a data-b="Google">Google</a><a data-b="OnePlus">OnePlus</a><a data-b="Xiaomi">Xiaomi</a><a data-f="acc">Accessories</a><a href="#repair">Repairs</a><a href="#valuation">Get Valuation</a><a href="#sell">Sell a Phone</a><a href="#business">Business Store</a>
+  <a href="#home">☰ All</a><a data-f="deals">Today's Deals</a><a data-f="new">New Phones</a><a data-f="used">Used Phones</a><a data-f="refurb">Refurbished</a><a data-b="Apple">Apple</a><a data-b="Samsung">Samsung</a><a data-b="Google">Google</a><a data-b="OnePlus">OnePlus</a><a data-b="Xiaomi">Xiaomi</a><a data-f="acc">Accessories</a><a href="#compare">Compare</a><a href="#repair">Repairs</a><a href="#valuation">Get Valuation</a><a href="#sell">Sell a Phone</a><a href="#business">Business Store</a>
  </nav>
 </header>
 
@@ -109,9 +109,9 @@ main{max-width:1500px;margin:0 auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .pc{background:#fff;display:flex;flex-direction:column;cursor:pointer;border:1px solid #fff}
 .pc:hover{border-color:#d5d9d9}
-.pc .im{background:#f7f8f8;height:220px;display:grid;place-items:center;position:relative}
-.pc .im img{width:100%;height:100%;object-fit:cover}.pc .im img[src^="data:"],.pd .big img[src^="data:"]{object-fit:contain;width:90%}
-.tag{position:absolute;left:0;top:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 8px}
+.pc .im{background:#f7f8f8;height:220px;position:relative;overflow:hidden;flex:none}
+.pc .im img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;display:block}.pc .im img[src^="data:"]{object-fit:contain;padding:8px}.pd .big img[src^="data:"]{object-fit:contain}
+.tag{position:absolute;z-index:2;left:0;top:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 8px}
 .tag.u{background:#5a6b7b}.tag.r{background:var(--grn)}
 .pc .bd{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .pc .t{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -121,7 +121,7 @@ main{max-width:1500px;margin:0 auto}
 .seller{font-size:12px;color:var(--mut)}.bz{background:#232f3e;color:#fff;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:4px}.iv{background:#e7f4f5;color:#0f5f6a;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:4px}
 .pc .btn{margin-top:auto;font-size:14px;padding:8px}
 .fbtn{display:none}
-.pzb{background:#febd69;color:#131921;font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:4px}
+.pzb,.bz,.iv{white-space:nowrap;display:inline-block}.pzb{background:#febd69;color:#131921;font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:4px}
 .bidb{font-size:12px;color:#8a4b00;background:#fff4e0;border:1px solid #ffd08a;border-radius:4px;padding:2px 6px;align-self:flex-start;animation:pulse 2.4s infinite}
 .bidbox{border-top:1px solid #ddd;padding-top:10px;display:flex;flex-direction:column;gap:8px}.bidbox input{padding:9px;border:1px solid #888;border-radius:4px}.bidl{font-size:13px;max-height:140px;overflow:auto}.bidl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #f0f0f0;padding:3px 0}.bidl a,.bidl b{flex:none}@media(max-width:600px){.lst .row{grid-template-columns:64px 1fr}.lst .row>div:last-child{grid-column:1/-1}}
 @media(max-width:760px){.shop{grid-template-columns:1fr;padding:10px}.side{display:none}.side.open{display:block}.fbtn{display:inline-block}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pc .im{height:160px}.pr{font-size:19px}}
@@ -159,7 +159,7 @@ main{max-width:1500px;margin:0 auto}
 <style>
 .page{max-width:1300px;margin:0 auto;padding:18px}
 .pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 300px;gap:24px;background:#fff;padding:20px}
-.pd .big{background:#f7f8f8;display:grid;place-items:center;min-height:380px}.pd .big img{width:100%;max-height:480px;object-fit:cover}
+.pd .big{background:#f7f8f8;position:relative;overflow:hidden;height:440px}.pd .big img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
 .pd h1{font-size:24px;line-height:1.25;margin:0 0 6px;font-weight:400}
 .pd table{border-collapse:collapse;font-size:14px;margin:10px 0}.pd td{padding:4px 14px 4px 0;vertical-align:top}.pd td:first-child{font-weight:700}
 .buy{border:1px solid #d5d9d9;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px;align-self:start}
@@ -167,16 +167,16 @@ main{max-width:1500px;margin:0 auto}
 .qty{padding:8px;border-radius:8px;border:1px solid #d5d9d9;background:#f0f2f2}
 .opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{border:1px solid #888;background:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;min-height:40px}.opts button.on{border:2px solid #007185;background:#edfdff}
 @media(max-width:1000px){.pd{grid-template-columns:1fr 1fr}.buy{grid-column:1/-1}}
-@media(max-width:640px){.pd{grid-template-columns:1fr;padding:12px}.pd .big{min-height:280px}}
+@media(max-width:640px){.pd{grid-template-columns:1fr;padding:12px}.pd .big{height:320px}}
 </style>
 <section class="page hide" id="v-product"></section>
 
 <style>
 .cartg{display:grid;grid-template-columns:1fr 300px;gap:18px}
 .ci{display:grid;grid-template-columns:150px 1fr auto;gap:16px;border-bottom:1px solid #ddd;padding:14px 0}
-.ci .th{background:#f7f8f8;height:150px;display:grid;place-items:center}.ci img{max-height:135px;max-width:90%}
+.ci .th{background:#f7f8f8;height:150px;position:relative;overflow:hidden;align-self:start}.ci .th img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
 .ci .ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
-@media(max-width:760px){.cartg{grid-template-columns:1fr}.ci{grid-template-columns:96px 1fr}.ci .th{height:100px}.ci img{max-height:90px}.ci .pr{grid-column:2}}
+@media(max-width:760px){.cartg{grid-template-columns:1fr}.ci{grid-template-columns:96px 1fr}.ci .th{height:96px}.ci .pr{grid-column:2}}
 </style>
 <section class="page hide" id="v-cart"></section>
 <section class="page hide" id="v-orders"></section>
@@ -234,6 +234,30 @@ main{max-width:1500px;margin:0 auto}
 <section class="page hide" id="v-repair"></section>
 <section class="page hide" id="v-valuation"></section>
 <section class="page hide" id="v-staff"></section>
+<style>
+.cmpb{font-size:13px;border:1px solid #d5d9d9;background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;align-self:flex-start;min-height:30px}
+.cmpb.on{background:#e7f4f5;border-color:#007185;color:#0f5f6a}
+.tray{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#232f3e;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;transform:translateY(110%);transition:transform .3s}
+.tray.on{transform:none;visibility:visible}.tray img{width:44px;height:44px;object-fit:cover;border-radius:6px;background:#fff}
+.tray .x{background:none;border:0;color:#febd69;cursor:pointer;font:inherit;text-decoration:underline}
+.cmpwrap{max-width:1200px;margin:0 auto}
+.cmpsel{display:grid;gap:10px;margin:12px 0}@media(max-width:600px){.cmpsel{grid-template-columns:1fr!important}}.cmpsel select{width:100%;padding:10px;border:1px solid #888;border-radius:6px;background:#fff}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.ctab{width:100%;border-collapse:collapse;background:#fff;table-layout:fixed}.ctab.c3{min-width:640px}
+.ctab th,.ctab td{padding:10px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:top;font-size:15px}
+.ctab th{width:150px;color:var(--mut);font-weight:600;font-size:14px}
+.ctab .ph2{height:150px;position:relative;overflow:hidden;background:#f7f8f8;border-radius:6px;margin-bottom:8px}
+.ctab .ph2 img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}.ctab .ph2 img[src^="data:"]{object-fit:contain}
+.win{color:var(--grn);font-weight:700}.win::after{content:" ✓"}
+.bbar{height:10px;background:#eef0f2;border-radius:6px;overflow:hidden;margin-top:6px}
+.bbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#febd69,#ff9900);border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bbar.w i{background:linear-gradient(90deg,#5fd38d,#067d62)}
+.wins{display:inline-block;background:#e3f6ee;color:#056b4c;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:700}
+.perf{border:1px solid #e3e6e6;border-radius:8px;padding:12px;margin-top:12px}.perf h3{margin:0 0 6px}.perf .row{font-size:14px;margin-top:8px}
+.perf .row b{float:right}
+@media(max-width:600px){.ctab th{width:96px}.ctab th,.ctab td{padding:8px 6px;font-size:13px}.ctab .ph2{height:110px}}
+</style>
+<section class="page hide" id="v-compare"></section>
+<div class="tray" id="tray"></div>
 
 <style>
 footer{background:var(--nav2);color:#ddd;margin-top:30px;font-size:14px}
@@ -260,7 +284,7 @@ footer{background:var(--nav2);color:#ddd;margin-top:30px;font-size:14px}
 .tag{background-image:linear-gradient(110deg,transparent 30%,#fff6 50%,transparent 70%);background-size:200% 100%;animation:shine 2.6s linear infinite}
 .btn{transition:transform .15s ease,filter .2s}.btn:hover{filter:brightness(.95);transform:translateY(-1px)}.btn:active{transform:scale(.96)}
 .cards .card{transition:transform .3s}.cards .card:hover{transform:translateY(-4px)}
-.quad img{transition:transform .3s}.quad a:hover img{transform:scale(1.1)}
+.quad .th,.ci .th{overflow:hidden}.ci .th img[src^="data:"]{object-fit:contain;padding:6px}.quad img{transition:transform .3s;max-height:none!important}.quad a:hover img{transform:scale(1.1)}
 #cartN.pop{animation:pop .45s ease}
 .vin{animation:viewIn .45s ease}
 .modal .card{animation:viewIn .3s ease}
@@ -276,7 +300,7 @@ footer{background:var(--nav2);color:#ddd;margin-top:30px;font-size:14px}
   <div><h5>Get to Know Us</h5><a href="#business">About Phonezar</a><a href="#business">Careers</a><a href="#business">Press</a></div>
   <div><h5>Make Money with Us</h5><a href="#sell">Sell your phone</a><a href="#business">Open a business store</a><a href="#sell">Trade-in</a></div>
   <div><h5>Payment</h5><a>Cash on delivery</a><a>Debit &amp; credit cards</a><a>Easy installments</a></div>
-  <div><h5>Let Us Help You</h5><a href="#account">Your account</a><a href="#repair">Repair a phone</a><a href="#valuation">Phone valuation</a><a href="#prices">Manage prices</a><a href="#staff">Phonezar staff desk</a><a href="#orders">Your orders</a><a>Returns &amp; warranty</a></div>
+  <div><h5>Let Us Help You</h5><a href="#account">Your account</a><a href="#repair">Repair a phone</a><a href="#compare">Compare phones</a><a href="#valuation">Phone valuation</a><a href="#prices">Manage prices</a><a href="#staff">Phonezar staff desk</a><a href="#orders">Your orders</a><a>Returns &amp; warranty</a></div>
  </div>
  <div class="fbot"><b style="font-size:18px">phone<span style="color:var(--acc)">zar</span></b><br>© 2026 Phonezar — new &amp; used mobile marketplace</div>
 </footer>
@@ -311,7 +335,7 @@ const PHOTOS={
  p6:'https://images.pexels.com/photos/19022731/pexels-photo-19022731.jpeg?auto=compress&cs=tinysrgb&w=600',  // Galaxy Z Fold7
  p7:'https://images.pexels.com/photos/19060160/pexels-photo-19060160.jpeg?auto=compress&cs=tinysrgb&w=600',  // iPhone 15 Pro (used)
  p8:'https://images.pexels.com/photos/32171260/pexels-photo-32171260.jpeg?auto=compress&cs=tinysrgb&w=600',  // Xiaomi 17 Pro Max
- p9:'https://images.pexels.com/photos/11772526/pexels-photo-11772526.jpeg?auto=compress&cs=tinysrgb&w=600',  // Galaxy S24 (renewed)
+ p9:'https://images.pexels.com/photos/11772521/pexels-photo-11772521.jpeg?auto=compress&cs=tinysrgb&w=600',  // Galaxy S24 (renewed)
  p10:'https://images.pexels.com/photos/32218867/pexels-photo-32218867.jpeg?auto=compress&cs=tinysrgb&w=600', // Pixel 10
  p11:'https://images.pexels.com/photos/19060767/pexels-photo-19060767.jpeg?auto=compress&cs=tinysrgb&w=600', // iPhone 17
  p12:'https://images.pexels.com/photos/30466750/pexels-photo-30466750.jpeg?auto=compress&cs=tinysrgb&w=600', // Galaxy A56 (used)
@@ -328,7 +352,7 @@ const PHOTOS={
  a6:'https://images.pexels.com/photos/7360460/pexels-photo-7360460.jpeg?auto=compress&cs=tinysrgb&w=600',
  a7:'https://images.pexels.com/photos/19784109/pexels-photo-19784109.jpeg?auto=compress&cs=tinysrgb&w=600',
  a8:'https://images.pexels.com/photos/7742506/pexels-photo-7742506.jpeg?auto=compress&cs=tinysrgb&w=600',
- a9:'https://images.pexels.com/photos/4631060/pexels-photo-4631060.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a9:'https://images.pexels.com/photos/914912/pexels-photo-914912.jpeg?auto=compress&cs=tinysrgb&w=600',
  a10:'https://images.pexels.com/photos/33488/pexels-photo-33488.jpeg?auto=compress&cs=tinysrgb&w=600' // accessories (photo links or images/ file names)
 };
 /* Product list: [id, brand, model, condition, storage GB, colour, PRICE, LIST PRICE (0 = none), rating, reviews, ...] — edit prices here to change them for every visitor */
@@ -377,7 +401,8 @@ const ACC=[
  ['a9','Baseus','USB-C to Lightning Cable 1m','cable','#dddddd','White',1999,2799,4.5,1460,'20W fast charging, Reinforced connectors, 10,000+ bend tested'],
  ['a10','Phonezar','Magnetic Car Phone Holder','holder','#444444','Black',2999,3999,4.2,620,'Strong N52 magnets, Air-vent and dashboard mounts, 360° rotation']
 ].map((a,i)=>({id:a[0],cat:'acc',brand:a[1],name:a[2],type:a[3],cond:'new',storage:0,color:a[5],price:a[6],list:a[7],rating:a[8],reviews:a[9],desc:a[10],img:PHOTOS[a[0]]||accSVG(a[3],a[4]),svg:accSVG(a[3],a[4]),seller:'Phonezar',stype:'phonezar',qty:50,bids:false,added:Date.now()-(20+i)*86400000}));
-const title=p=>p.cat==='acc'?`${p.brand} ${p.name}${p.color?', '+p.color:''}`:`${p.brand} ${p.name}, ${p.storage} GB, ${p.color}`;
+const bn=p=>p.name.toLowerCase().indexOf(p.brand.toLowerCase())===0?p.name:p.brand+' '+p.name;
+const title=p=>p.cat==='acc'?`${bn(p)}${p.color?', '+p.color:''}`:`${bn(p)}, ${p.storage} GB, ${p.color}`;
 /* shared photo reader: shrinks photos before saving */
 const readImgs=(files,max,cb)=>{const fs=[...files].slice(0,max),out=[];if(!fs.length)return cb(out);let n=0;const fin=()=>{if(++n===fs.length)cb(out.filter(Boolean))};fs.forEach((f,i)=>{const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,560/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out[i]=c.toDataURL('image/jpeg',.72);fin()};im.onerror=fin;im.src=rd.result};rd.onerror=fin;rd.readAsDataURL(f)})};
 const fmtD=t=>new Date(t).toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'});
@@ -432,7 +457,7 @@ function renderGrid(){
  let r=all().filter(p=>{const t=(p.brand+' '+p.name+' '+p.color+' '+p.seller).toLowerCase();return(!F.q||F.q.toLowerCase().split(/\s+/).every(w=>t.includes(w)))&&(!F.cond.length||F.cond.includes(p.cond))&&(!F.brand.length||F.brand.includes(p.brand))&&(!F.storage.length||F.storage.includes(p.storage))&&(!F.stype||p.stype===F.stype)&&p.price>=F.price[0]&&p.price<=F.price[1]&&(!F.deals||p.list>p.price)&&(!F.cat||(F.cat==='acc'?p.cat==='acc':p.cat!=='acc'))});
  const S={lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,rate:(a,b)=>b.rating-a.rating,newest:(a,b)=>b.added-a.added,feat:(a,b)=>(a.cat==='acc')-(b.cat==='acc')||b.reviews-a.reviews};r.sort(S[F.sort]);
  $('#rCount').textContent=r.length+' result'+(r.length===1?'':'s');$('#rFor').textContent=F.q?'for "'+F.q+'"':F.deals?"in Today's Deals":F.cat==='acc'?'in Accessories':'';
- $('#grid').innerHTML=r.length?r.map(p=>{const off=p.list>p.price?Math.round(100-p.price/p.list*100):0;return`<article class="pc" data-id="${esc(p.id)}"><div class="im">${off?`<span class="tag">${off}% off</span>`:condTag(p.cond)}<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div><div class="bd"><div class="t">${esc(title(p))}</div><div class="st">${stars(p.rating)} <small>${p.reviews.toLocaleString()}</small></div><div class="pr">${pkr(p.price)}${p.list>p.price?` <s>${pkr(p.list)}</s>`:''}</div>${bidOk(p)?`<div class="bidb">${bidsOf(p.id).length?`Top bid ${pkr(bidsOf(p.id)[0].amt)} · ${bidsOf(p.id).length} bid${bidsOf(p.id).length>1?'s':''}`:'Accepting bids'}</div>`:''}<div class="fast"><b>✓fast</b> FREE delivery in 2–3 days</div><div class="seller">${p.stype==='phonezar'?'Sold by Phonezar':'by '+esc(p.seller)}${sBadge(p)}</div><button class="btn" data-add="${esc(p.id)}">Add to cart</button></div></article>`}).join(''):'<div class="card">Nothing matches these filters. <a id="clr2">Clear filters</a></div>';
+ $('#grid').innerHTML=r.length?r.map(p=>{const off=p.list>p.price?Math.round(100-p.price/p.list*100):0;return`<article class="pc" data-id="${esc(p.id)}"><div class="im">${off?`<span class="tag">${off}% off</span>`:condTag(p.cond)}<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div><div class="bd"><div class="t">${esc(title(p))}</div><div class="st">${stars(p.rating)} <small>${p.reviews.toLocaleString()}</small></div><div class="pr">${pkr(p.price)}${p.list>p.price?` <s>${pkr(p.list)}</s>`:''}</div>${bidOk(p)?`<div class="bidb">${bidsOf(p.id).length?`Top bid ${pkr(bidsOf(p.id)[0].amt)} · ${bidsOf(p.id).length} bid${bidsOf(p.id).length>1?'s':''}`:'Accepting bids'}</div>`:''}<div class="fast"><b>✓fast</b> FREE delivery in 2–3 days</div><div class="seller">${p.stype==='phonezar'?'Sold by Phonezar':'by '+esc(p.seller)}${sBadge(p)}</div>${p.cat==='acc'?'':`<button type="button" class="cmpb${CMP.indexOf(p.id)>-1?' on':''}" data-cmp="${esc(p.id)}">${CMP.indexOf(p.id)>-1?'✓ Comparing':'+ Compare'}</button>`}<button class="btn" data-add="${esc(p.id)}">Add to cart</button></div></article>`}).join(''):'<div class="card">Nothing matches these filters. <a id="clr2">Clear filters</a></div>';
  const c2=$('#clr2');if(c2)c2.onclick=()=>$('#clrF').click();
 }
 $('#srch').onsubmit=e=>{e.preventDefault();F.q=$('#sQ').value.trim();const c=$('#sCat').value;F.cat=c==='acc'?'acc':'';F.cond=c&&c!=='acc'?[c]:[];syncF();location.hash='home';renderGrid();setTimeout(()=>$('.bar').scrollIntoView({behavior:'smooth'}),50)};
@@ -463,10 +488,10 @@ function renderProduct(id){
  $('#v-product').innerHTML=`<p class="seller"><a href="#home">${p.cat==='acc'?'Accessories':'Mobile Phones'}</a> › ${esc(p.brand)} › ${p.cat==='acc'?'New':p.cond==='new'?'New':p.cond==='used'?'Used':'Renewed'}</p><div class="pd"><div><div class="big"><img id="bigI" src="${esc(imgs[0])}" alt="${esc(p.name)}"></div>${imgs.length>1?`<div class="ph" style="margin-top:8px">${imgs.map(s=>`<img src="${esc(s)}" alt="" data-thumb>`).join('')}</div>`:''}</div>
  <div><h1>${esc(title(p))}</h1><a>${p.stype==='phonezar'?'Visit the Phonezar store':'Visit the '+esc(p.seller)+' store'}</a>${sBadge(p)}<div class="st" style="margin:6px 0">${p.rating.toFixed(1)} ${stars(p.rating)} <small>${p.reviews.toLocaleString()} ratings</small></div><hr>${off?`<span style="color:var(--red);font-size:24px">-${off}%</span> `:''}<span class="pr" style="font-size:28px">${pkr(p.price)}</span>${off?`<div class="seller">List price: <s>${pkr(p.list)}</s></div>`:''}<div class="seller">Inclusive of all taxes · EMI available</div>
  <table><tr><td>Brand</td><td>${esc(p.brand)}</td></tr><tr><td>Model</td><td>${esc(p.name)}</td></tr><tr><td>Condition</td><td>${p.cat==='acc'?'New, original packaging':p.cond==='new'?'New, sealed box':p.cond==='used'?(p.stype==='phonezar'?'Phonezar Certified Used – inspected &amp; tested':'Used'+(p.grade?' – '+esc(p.grade):'')):'Renewed'}</td></tr>${p.cat==='acc'?'':`<tr><td>Storage</td><td>${p.storage} GB</td></tr>`}<tr><td>Colour</td><td>${esc(p.color)}</td></tr><tr><td>Seller</td><td>${p.stype==='phonezar'?'Phonezar (official store) · 7-day replacement &amp; warranty':esc(p.seller)+' ('+(p.stype==='business'?'Business account':'Individual seller')+')'}</td></tr></table>
- <h3 style="margin-bottom:4px">About this item</h3><ul style="margin-top:0">${esc(p.desc).split(/,\s*|\n/).filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <h3 style="margin-bottom:4px">About this item</h3><ul style="margin-top:0">${esc(p.desc).split(/,\s+|\n/).filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>${p.cat==='acc'?'':perfBlock(p)}</div>
  <div class="buy"><span class="pr" style="font-size:26px">${pkr(p.price)}</span><div class="fast"><b>✓fast</b> FREE delivery <b style="color:var(--ink);font-style:normal">in 2–3 days</b></div><div class="seller">📍 Deliver to ${esc($('#locTxt').textContent)}</div><span class="instock">${(p.qty||1)>1?'In Stock':'Only 1 left'}</span><label>Quantity: <select class="qty" id="pq">${Array.from({length:Math.min(10,p.qty||1)},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><button class="btn w" data-add="${esc(p.id)}" data-useq>Add to Cart</button><button class="btn o w" id="buyNow">Buy Now</button>${bidOk(p)?`<div class="bidbox"><b>Place a bid</b><div class="seller">${bidsOf(p.id).length?`Highest bid <b style="color:var(--ink)">${pkr(bidsOf(p.id)[0].amt)}</b> · ${bidsOf(p.id).length} bid(s)`:'No bids yet — be the first'}</div><input type="number" id="bidIn" inputmode="numeric" min="${minBid(p)}" placeholder="Rs ${minBid(p).toLocaleString('en-PK')} or more" aria-label="Your bid"><button class="btn o w" id="bidGo">Place bid</button><div class="err" id="bidErr"></div>${bidsOf(p.id).length?`<div class="bidl">${bidsOf(p.id).map(b=>`<div><span>${esc(b.name)}</span><b>${pkr(b.amt)}</b></div>`).join('')}</div>`:''}<div class="seller">The seller can accept any bid; you'll get the phone at your bid price.</div></div>`:p.sold?'<div class="err">Sold via accepted bid</div>':''}
  <div class="seller">${sellerLine(p)}<br>Returns: 7-day replacement</div></div></div>`;
- $('#buyNow').onclick=()=>{addCart(p.id,+$('#pq').value);location.hash='cart'};
+ animBars($('#v-product'));$('#buyNow').onclick=()=>{addCart(p.id,+$('#pq').value);location.hash='cart'};
  const bg=$('#bidGo');if(bg)bg.onclick=()=>{const u=user(),v=+$('#bidIn').value,er=$('#bidErr');
   if(!u){try{sessionStorage.pzNext='p-'+p.id}catch(x){}toast('Sign in to place a bid');location.hash='account';return}
   if(p.owner===u.email)return er.textContent="You can't bid on your own listing.";
@@ -634,6 +659,73 @@ function renderStaff(){
  v.querySelectorAll('[data-srep]').forEach(b=>b.onclick=()=>{const r=repairs.find(z=>z.id===b.dataset.srep);r.status=$('#rs-'+CSS.escape(r.id)).value;r.quote=+$('#rq-'+CSS.escape(r.id)).value||0;r.note=$('#rn-'+CSS.escape(r.id)).value.trim();store.set('repairs',repairs);toast('Repair updated');renderStaff()});
 }
 
+/* ===== COMPARE + BENCHMARKS =====
+   Benchmark scores and key specs collected from the web (Dec 2026).
+   [chip, display inches, battery mAh, main camera, AnTuTu 11, Geekbench 6 single, Geekbench 6 multi]
+   Update these numbers any time; the compare page and product pages use them. */
+const SPEC={
+ p1:['Apple A19 Pro',6.9,4832,'48 MP',2590567,3940,10434],
+ p2:['Snapdragon 8 Elite Gen 5 for Galaxy',6.9,5000,'200 MP',3934365,3733,11407],
+ p3:['Google Tensor G5',6.3,4870,'50 MP',1536042,2317,6450],
+ p4:['Apple A19 Pro',6.5,3149,'48 MP',2498205,3729,9481],
+ p5:['Snapdragon 8 Elite Gen 5',6.78,7300,'50 MP',4008294,3618,11116],
+ p6:['Snapdragon 8 Elite for Galaxy',8.0,4400,'200 MP',3065623,3181,10029],
+ p7:['Apple A17 Pro',6.1,3274,'48 MP',1452754,2890,7194],
+ p8:['Snapdragon 8 Elite Gen 5',6.9,7500,'50 MP',3998145,3697,11010],
+ p9:['Exynos 2400',6.2,4000,'50 MP',2020752,2043,6433],
+ p10:['Google Tensor G5',6.3,4970,'48 MP',1293474,2303,6325],
+ p11:['Apple A19',6.3,3692,'48 MP',2156126,3692,9454],
+ p12:['Exynos 1580',6.7,5000,'50 MP',1256789,1364,3899],
+ p13:['Snapdragon 8s Gen 4',6.67,5150,'50 MP',2371693,2117,6798],
+ p14:['Exynos 2500',6.9,4300,'50 MP',2289696,2286,8079],
+ p15:['Snapdragon 8 Elite',6.82,6000,'50 MP',3145582,3087,9369]
+};
+const SPEC_SOURCES=[['NanoReview (AnTuTu 11 averages, Geekbench 6)','https://nanoreview.net/en/'],['91mobiles benchmark pages','https://www.91mobiles.com/'],["Tom's Guide",'https://www.tomsguide.com/'],['Notebookcheck','https://www.notebookcheck.net/'],['GSMArena reviews','https://www.gsmarena.com/'],['UL Benchmarks','https://benchmarks.ul.com/']];
+const specOf=p=>{const s=SPEC[p.id];return s?{chip:s[0],disp:s[1],bat:s[2],cam:s[3],ant:s[4],gs:s[5],gm:s[6]}:null};
+const MAXS={ant:0,gs:0,gm:0};Object.keys(SPEC).forEach(k=>{MAXS.ant=Math.max(MAXS.ant,SPEC[k][4]);MAXS.gs=Math.max(MAXS.gs,SPEC[k][5]);MAXS.gm=Math.max(MAXS.gm,SPEC[k][6])});
+let CMP=store.get('cmp',[]).filter(id=>byId(id));
+const fmtN=n=>Number(n).toLocaleString('en-PK');
+const animBars=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.bbar i[data-w]').forEach(i=>{i.style.width=i.dataset.w+'%'})));
+function perfBlock(p){const s=specOf(p);if(!s)return '';const r=(l,k,v)=>`<div class="row">${l}<b>${fmtN(v)}</b><div class="bbar"><i data-w="${Math.round(v/MAXS[k]*100)}"></i></div></div>`;
+ return `<div class="perf"><h3>Performance</h3><div class="seller">${esc(s.chip)} · bars compare with the fastest phone in the shop</div>${r('AnTuTu 11 (overall)','ant',s.ant)}${r('Geekbench 6 single-core','gs',s.gs)}${r('Geekbench 6 multi-core','gm',s.gm)}<p style="margin:10px 0 0"><button class="btn g" data-cmpgo="${esc(p.id)}">Compare head to head</button></p></div>`}
+function saveCmp(){store.set('cmp',CMP);renderTray()}
+function cmpToggle(id){const i=CMP.indexOf(id);if(i>-1)CMP.splice(i,1);else{if(CMP.length>=3){toast('You can compare up to 3 phones');return}CMP.push(id)}saveCmp();$$('[data-cmp]').forEach(b=>{const on=CMP.indexOf(b.dataset.cmp)>-1;b.classList.toggle('on',on);b.textContent=on?'✓ Comparing':'+ Compare'})}
+function renderTray(){const t=$('#tray'),onCmp=location.hash==='#compare';const items=CMP.map(byId).filter(Boolean);t.classList.toggle('on',items.length>0&&!onCmp);
+ t.innerHTML=items.map(p=>`<img src="${esc(p.img)}" alt="${esc(p.name)}" title="${esc(p.name)}">`).join('')+`<span>${items.length} selected</span><button class="btn" data-h="compare">${items.length<2?'Pick one more to compare':'Compare now'}</button><button class="x" id="trayClr">Clear</button>`;
+ const c=$('#trayClr');if(c)c.onclick=()=>{CMP=[];saveCmp();renderGrid()}}
+function renderCompare(){
+ const phones=all().filter(p=>p.cat!=='acc');let ids=CMP.filter(id=>phones.some(p=>p.id===id));
+ const fill=['p1','p2','p5'];while(ids.length<2){const n=fill.find(x=>ids.indexOf(x)<0&&phones.some(p=>p.id===x));if(!n)break;ids.push(n)}
+ CMP=ids.slice(0,3);saveCmp();
+ const ps=CMP.map(byId),ss=ps.map(specOf);
+ const ROWS=[
+  ['Price',p=>p.price,v=>pkr(v),-1],
+  ['Condition',p=>p.cat==='acc'?'—':p.cond==='new'?'New':p.cond==='used'?'Used':'Renewed',null,0],
+  ['Storage',p=>p.storage,v=>v>=1024?'1 TB':v+' GB',1],
+  ['Chip',(p,s)=>s?s.chip:'—',null,0],
+  ['Display',(p,s)=>s?s.disp:null,v=>v+'"',0],
+  ['Battery',(p,s)=>s?s.bat:null,v=>fmtN(v)+' mAh',1],
+  ['Main camera',(p,s)=>s?s.cam:'—',null,0],
+  ['AnTuTu 11',(p,s)=>s?s.ant:null,v=>fmtN(v),1,'bar'],
+  ['Geekbench 6 single-core',(p,s)=>s?s.gs:null,v=>fmtN(v),1,'bar'],
+  ['Geekbench 6 multi-core',(p,s)=>s?s.gm:null,v=>fmtN(v),1,'bar']];
+ const wins=ps.map(()=>0);let scored=0;
+ const rows=ROWS.map(([lab,get,fmt,dir,bar])=>{const vals=ps.map((p,i)=>get(p,ss[i]));let best=null;
+  if(dir&&vals.every(v=>typeof v==='number')&&new Set(vals).size>1){best=dir>0?Math.max.apply(null,vals):Math.min.apply(null,vals);scored++;vals.forEach((v,i)=>{if(v===best)wins[i]++})}
+  const mx=bar?Math.max.apply(null,vals.filter(v=>typeof v==='number'))||1:1;
+  return `<tr><th>${lab}</th>${vals.map(v=>`<td>${v==null?'—':`<span class="${best!==null&&v===best?'win':''}">${fmt?fmt(v):esc(v)}</span>${bar&&typeof v==='number'?`<div class="bbar${v===best?' w':''}"><i data-w="${Math.round(v/mx*100)}"></i></div>`:''}`}</td>`).join('')}</tr>`}).join('');
+ const top=Math.max.apply(null,wins);
+ $('#v-compare').innerHTML=`<div class="cmpwrap"><div class="band2" style="grid-template-columns:1fr"><div><h1>Compare phones head to head</h1><p>Prices, specs and benchmark scores side by side. Green ticks mark the winner of each row.</p></div></div>
+ <div class="card"><div class="cmpsel" style="grid-template-columns:repeat(${Math.min(3,CMP.length+(CMP.length<3?1:0))},minmax(0,1fr))">${CMP.map((id,i)=>`<label><span class="seller">Phone ${i+1}</span><select data-slot2="${i}">${phones.map(p=>`<option value="${esc(p.id)}" ${p.id===id?'selected':''}>${esc(title(p))}</option>`).join('')}</select>${CMP.length>2?`<a data-rmslot="${i}" style="font-size:13px">Remove</a>`:''}</label>`).join('')}${CMP.length<3?`<label><span class="seller">Add a third phone</span><select data-slot2="${CMP.length}"><option value="">Choose…</option>${phones.filter(p=>CMP.indexOf(p.id)<0).map(p=>`<option value="${esc(p.id)}">${esc(title(p))}</option>`).join('')}</select></label>`:''}</div>
+ <div class="scroll"><table class="ctab${ps.length>2?' c3':''}"><tr><th></th>${ps.map((p,i)=>`<td><div class="ph2"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div><a data-id="${esc(p.id)}" style="color:var(--ink);font-weight:700">${esc(bn(p))}</a><div style="margin-top:6px">${wins[i]===top&&top>0?`<span class="wins">Wins ${wins[i]} of ${scored}</span>`:`<span class="seller">Wins ${wins[i]} of ${scored}</span>`}</div><button class="btn" data-add="${esc(p.id)}" style="margin-top:8px;font-size:14px;padding:8px 12px">Add to cart</button></td>`).join('')}</tr>${rows}</table></div>
+ <p class="seller" style="margin-top:12px">Benchmark scores are typical results gathered from the web in December 2026, mainly community averages. Real-world results vary with software updates, temperature and the exact model. Sources: ${SPEC_SOURCES.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(', ')}.</p></div></div>`;
+ $('#v-compare').querySelectorAll('[data-slot2]').forEach(sel=>sel.onchange=()=>{const i=+sel.dataset.slot2;if(!sel.value)return;const dup=CMP.indexOf(sel.value);if(dup>-1&&dup!==i){CMP[dup]=CMP[i]}CMP[i]=sel.value;CMP=CMP.filter(Boolean);saveCmp();renderCompare()});
+ $('#v-compare').querySelectorAll('[data-rmslot]').forEach(a=>a.onclick=()=>{CMP.splice(+a.dataset.rmslot,1);saveCmp();renderCompare()});
+ animBars($('#v-compare'));renderTray();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cmp]');if(b){e.stopPropagation();cmpToggle(b.dataset.cmp);return}const g=e.target.closest('[data-cmpgo]');if(g){CMP=[g.dataset.cmpgo];saveCmp();location.hash='compare'}},true);
+addEventListener('hashchange',renderTray);
+
 /* modal + header */
 function modal(h){$('#mbody').innerHTML=h;$('#modal').classList.remove('hide')}
 function closeModal(){$('#modal').classList.add('hide')}
@@ -657,10 +749,10 @@ document.addEventListener('change',e=>{if(e.target.dataset.cq){const c=cart.find
 
 /* router */
 function route(){
- const h=location.hash.slice(1)||'home',views=['home','product','cart','orders','account','sell','business','prices','repair','valuation','staff'];
+ const h=location.hash.slice(1)||'home',views=['home','product','cart','orders','account','sell','business','prices','repair','valuation','staff','compare'];
  const v=h.startsWith('p-')?'product':views.includes(h)?h:'home';
  views.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
- if(v==='product')renderProduct(h.slice(2));else{({cart:renderCart,orders:renderOrders,account:renderAccount,sell:renderSell,business:renderBusiness,prices:renderPrices,repair:renderRepair,valuation:renderValuation,staff:renderStaff,home:homeCards})[v]();if(v!=='home')scrollTo(0,0)}
+ if(v==='product')renderProduct(h.slice(2));else{({cart:renderCart,orders:renderOrders,account:renderAccount,sell:renderSell,business:renderBusiness,prices:renderPrices,repair:renderRepair,valuation:renderValuation,staff:renderStaff,compare:renderCompare,home:homeCards})[v]();if(v!=='home')scrollTo(0,0)}
 }
 addEventListener('hashchange',route);
 /* if a photo file is missing, fall back to the drawn phone */
@@ -671,7 +763,7 @@ const reveal=()=>{$$('.pc:not(.rv):not([data-shown]),.cards .card:not(.rv):not([
 document.addEventListener('animationend',e=>{const t=e.target;if(t.classList&&t.classList.contains('rv')&&e.animationName==='rise'){t.classList.remove('rv','in');t.style.removeProperty('--d')}});
 const mo=new MutationObserver(reveal);mo.observe(document.body,{childList:true,subtree:true});
 addEventListener('hashchange',()=>{const v=$$('main,.page').find(x=>!x.classList.contains('hide'));if(v){v.classList.remove('vin');void v.offsetWidth;v.classList.add('vin')}});
-[hdr,buildFilters,homeCards,renderGrid,route,reveal].forEach(fn=>{try{fn()}catch(err){console.error(err);const b=document.createElement('div');b.style.cssText='background:#fde8e8;color:#9b1c1c;padding:10px 16px;font-size:14px';b.textContent='Part of the page could not load ('+fn.name+': '+err.message+'). Please update your browser or send this message to support.';document.body.prepend(b)}});
+[hdr,buildFilters,homeCards,renderGrid,route,reveal,renderTray].forEach(fn=>{try{fn()}catch(err){console.error(err);const b=document.createElement('div');b.style.cssText='background:#fde8e8;color:#9b1c1c;padding:10px 16px;font-size:14px';b.textContent='Part of the page could not load ('+fn.name+': '+err.message+'). Please update your browser or send this message to support.';document.body.prepend(b)}});
 setInterval(()=>{$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&r.width)el.classList.add('in')})},1200);
 }
 </script>
