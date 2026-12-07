@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131921">
+<title>Phonezar Mobile Marketplace</title>
+<meta name="claude:search" content="A mobile phone marketplace in the style of a big online store: dark header with search bar, category strip, deal banners and a grid of the latest handsets with ratings and prices. Shoppers filter new and used phones, add to cart and check out; sellers create an individual or business account and list new or used phones for sale.">
+<style>
+/* VOICE: busy, trustworthy mega-store, dense and scannable
+   IDEA: a big e-commerce storefront for phones
+   PICTURE: deal banner + product grid of drawn handsets
+   COLOUR/TYPE: navy header, orange accent, yellow buy buttons; Arial-like sans
+   LAYOUT: header, category strip, hero, cards, grid; stacks on phones */
+:root{color-scheme:light;--nav:#131921;--nav2:#232f3e;--acc:#febd69;--yel:#ffd814;--org:#ffa41c;--bg:#e3e6e6;--card:#fff;--ink:#0f1111;--mut:#565959;--link:#007185;--red:#cc0c39;--grn:#067d62}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Amazon Ember",Arial,Helvetica,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px}
+a{color:var(--link);text-decoration:none;cursor:pointer}
+.btn{border:0;border-radius:100px;padding:10px 18px;min-height:40px;cursor:pointer;background:var(--yel);color:#0f1111}
+.btn.o{background:var(--org)}.btn.g{background:#fff;border:1px solid #d5d9d9}.btn.w{width:100%}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff9900;outline-offset:1px}
+.card{background:var(--card);padding:18px}
+.wrap{max-width:1500px;margin:0 auto}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--nav);color:#fff;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.logo{color:#fff;font-weight:700;font-size:24px;letter-spacing:-.5px;display:flex;align-items:flex-end;gap:2px;padding:4px 6px;border:1px solid transparent;white-space:nowrap}
+.logo:hover,.hl:hover{border-color:#fff}.logo i{font-style:normal;color:var(--acc)}
+.hl{color:#fff;border:1px solid transparent;padding:4px 6px;font-size:12px;line-height:1.2;white-space:nowrap;background:none;cursor:pointer;text-align:left}
+.hl b{display:block;font-size:14px}
+.srch{flex:1;display:flex;height:42px;border-radius:6px;overflow:hidden}
+.srch select{border:0;background:#e6e6e6;padding:0 8px;max-width:120px;font-size:13px}
+.srch input{flex:1;border:0;padding:0 10px}
+.srch button{border:0;background:var(--acc);width:48px;cursor:pointer}
+.cart{display:flex;align-items:flex-end;gap:4px;position:relative}
+.cart span{position:absolute;left:18px;top:-2px;color:var(--org);font-weight:700;font-size:15px}
+.sub{background:var(--nav2);display:flex;gap:4px;padding:4px 10px;overflow-x:auto;scrollbar-width:none}
+.sub a{flex:none;color:#fff;padding:6px 9px;white-space:nowrap;font-size:14px;border:1px solid transparent}.sub a:hover{border-color:#fff}
+@media(max-width:760px){.top{flex-wrap:wrap}.srch{order:9;flex-basis:100%}.hide-m{display:none}.logo{font-size:21px}}
+</style>
+<header>
+ <div class="top wrap">
+  <a class="logo" href="#home">phone<i>zar</i></a>
+  <button class="hl hide-m" id="locBtn">Deliver to<b id="locTxt">Karachi</b></button>
+  <form class="srch" id="srch">
+   <select id="sCat" aria-label="Category"><option value="">All</option><option value="new">New phones</option><option value="used">Used phones</option><option value="refurb">Refurbished</option><option value="acc">Accessories</option></select>
+   <input id="sQ" placeholder="Search phones, brands, models" aria-label="Search">
+   <button aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#111" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#111" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </form>
+  <button class="hl" id="acctBtn">Hello, <span id="hiName">sign in</span><b>Account &amp; Lists ▾</b></button>
+  <a class="hl hide-m" href="#orders">Returns<b>&amp; Orders</b></a>
+  <a class="hl cart" href="#cart"><svg width="38" height="30" viewBox="0 0 38 30"><path d="M2 3h6l4 17h20l4-12H11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="26" r="2.4" fill="#fff"/><circle cx="29" cy="26" r="2.4" fill="#fff"/></svg><span id="cartN">0</span><b>Cart</b></a>
+ </div>
+ <nav class="sub">
+  <a href="#home">☰ All</a><a data-f="deals">Today's Deals</a><a data-f="new">New Phones</a><a data-f="used">Used Phones</a><a data-f="refurb">Refurbished</a><a data-b="Apple">Apple</a><a data-b="Samsung">Samsung</a><a data-b="Google">Google</a><a data-b="OnePlus">OnePlus</a><a data-b="Xiaomi">Xiaomi</a><a data-f="acc">Accessories</a><a href="#repair">Repairs</a><a href="#valuation">Get Valuation</a><a href="#sell">Sell a Phone</a><a href="#business">Business Store</a>
+ </nav>
+</header>
+
+<style>
+main{max-width:1500px;margin:0 auto}
+.hero{height:clamp(220px,34vw,420px);position:relative;overflow:hidden;background:linear-gradient(180deg,#5ab0d6 0%,#a7dcef 55%,var(--bg) 100%)}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:0 6vw 60px;gap:20px}
+.slide h2{font-size:clamp(24px,4vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.slide p{margin:0 0 14px;font-size:clamp(14px,1.6vw,18px)}
+.slide svg{width:100%;height:clamp(150px,26vw,330px)}
+.harr{position:absolute;top:30%;height:44px;width:44px;border:0;background:rgba(255,255,255,.6);cursor:pointer;font-size:22px}
+.harr.l{left:6px}.harr.r{right:6px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0 18px;margin-top:-90px;position:relative}
+.cards .card h3{margin:0 0 10px;font-size:20px;line-height:1.2}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad a{color:var(--ink);font-size:12px}.quad img{width:100%;height:92px;object-fit:cover}.quad img[src^="data:"]{object-fit:contain}.quad .th{height:92px;background:#f7f7f7;display:grid;place-items:center;margin-bottom:4px}
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.slide{grid-template-columns:1fr 1fr;padding:0 16px 70px}.cards{grid-template-columns:1fr;padding:0 10px;gap:10px;margin-top:-60px}.harr{display:none}}
+</style>
+<main id="v-home">
+ <section class="hero">
+  <div class="slides" id="slides"></div>
+  <button class="harr l" id="hl" aria-label="Previous">‹</button><button class="harr r" id="hr" aria-label="Next">›</button>
+ </section>
+ <section class="cards" id="hcards"></section>
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:18px 18px 0}
+.svc a{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;background:#fff;padding:16px;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.svc a:hover{transform:translateY(-4px);box-shadow:0 10px 22px #0002}
+.svc h3{margin:0 0 4px;font-size:18px}.svc p{margin:0;font-size:14px;color:var(--mut)}.svc b{color:var(--link);font-size:14px}
+.svc svg{width:86px;height:86px}
+@media(max-width:800px){.svc{grid-template-columns:1fr;padding:10px 10px 0;gap:10px}}
+</style>
+<section class="svc">
+ <a href="#repair"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="42" fill="#fde6e1"/><rect x="28" y="14" width="30" height="56" rx="6" fill="#232f3e"/><path d="M33 22l9 14-6 6 12 18" stroke="#febd69" stroke-width="2.5" fill="none"/><path d="M52 58l14 14" stroke="#e5735f" stroke-width="7" stroke-linecap="round"/></svg><span><h3>Phone repair</h3><p>Screens, batteries, charging ports and more, at the store or with free pickup.</p><b>Book a repair ›</b></span></a>
+ <a href="#valuation"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="42" fill="#e4effa"/><rect x="24" y="14" width="30" height="56" rx="6" fill="#2c3e5c"/><circle cx="56" cy="50" r="16" fill="#febd69"/><text x="56" y="56" font-size="16" font-family="Arial" font-weight="700" text-anchor="middle" fill="#131921">Rs</text></svg><span><h3>Free phone valuation</h3><p>Upload photos, Phonezar inspects them and sends you its market value.</p><b>Get my valuation ›</b></span></a>
+ <a data-f="acc"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="42" fill="#fff1dc"/><rect x="18" y="40" width="34" height="26" rx="12" fill="#fff" stroke="#999"/><ellipse cx="28" cy="28" rx="7" ry="9" fill="#fff" stroke="#999"/><ellipse cx="44" cy="26" rx="7" ry="9" fill="#fff" stroke="#999"/><rect x="56" y="22" width="16" height="40" rx="5" fill="#232f3e"/><path d="M66 34l-5 8h4l-2 7 6-9h-4z" fill="#febd69"/></svg><span><h3>Accessories</h3><p>Chargers, cases, earbuds, power banks and screen protectors.</p><b>Shop accessories ›</b></span></a>
+</section>
+
+<style>
+.shop{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:18px}
+.side h4{margin:14px 0 6px;font-size:15px}.side label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer;font-size:14px}
+.side input[type=checkbox],.side input[type=radio]{width:18px;height:18px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;padding:10px 14px;margin-bottom:12px;box-shadow:0 1px 2px #0002}
+.bar select{padding:6px;border-radius:8px;border:1px solid #d5d9d9;background:#f0f2f2;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pc{background:#fff;display:flex;flex-direction:column;cursor:pointer;border:1px solid #fff}
+.pc:hover{border-color:#d5d9d9}
+.pc .im{background:#f7f8f8;height:220px;display:grid;place-items:center;position:relative}
+.pc .im img{width:100%;height:100%;object-fit:cover}.pc .im img[src^="data:"],.pd .big img[src^="data:"]{object-fit:contain;width:90%}
+.tag{position:absolute;left:0;top:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 8px}
+.tag.u{background:#5a6b7b}.tag.r{background:var(--grn)}
+.pc .bd{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc .t{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st{color:#de7921;font-size:15px;letter-spacing:1px}.st small{color:var(--link);letter-spacing:0;font-size:13px}
+.pr{font-size:22px;white-space:nowrap}.pr sup{font-size:12px}.pr s{font-size:13px;color:var(--mut)}
+.fast{font-size:13px}.fast b{color:#00a8e1;font-style:italic}
+.seller{font-size:12px;color:var(--mut)}.bz{background:#232f3e;color:#fff;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:4px}.iv{background:#e7f4f5;color:#0f5f6a;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:4px}
+.pc .btn{margin-top:auto;font-size:14px;padding:8px}
+.fbtn{display:none}
+.pzb{background:#febd69;color:#131921;font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:4px}
+.bidb{font-size:12px;color:#8a4b00;background:#fff4e0;border:1px solid #ffd08a;border-radius:4px;padding:2px 6px;align-self:flex-start;animation:pulse 2.4s infinite}
+.bidbox{border-top:1px solid #ddd;padding-top:10px;display:flex;flex-direction:column;gap:8px}.bidbox input{padding:9px;border:1px solid #888;border-radius:4px}.bidl{font-size:13px;max-height:140px;overflow:auto}.bidl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #f0f0f0;padding:3px 0}.bidl a,.bidl b{flex:none}@media(max-width:600px){.lst .row{grid-template-columns:64px 1fr}.lst .row>div:last-child{grid-column:1/-1}}
+@media(max-width:760px){.shop{grid-template-columns:1fr;padding:10px}.side{display:none}.side.open{display:block}.fbtn{display:inline-block}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pc .im{height:160px}.pr{font-size:19px}}
+</style>
+ <section class="shop">
+  <aside class="side card" id="side">
+   <h4>Condition</h4>
+   <label><input type="checkbox" name="cond" value="new">New</label>
+   <label><input type="checkbox" name="cond" value="used">Used</label>
+   <label><input type="checkbox" name="cond" value="refurb">Renewed / Refurbished</label>
+   <h4>Brand</h4><div id="brandF"></div>
+   <h4>Seller type</h4>
+   <label><input type="radio" name="sell" value="" checked>Any seller</label>
+   <label><input type="radio" name="sell" value="phonezar">Sold by Phonezar</label>
+   <label><input type="radio" name="sell" value="business">Business sellers</label>
+   <label><input type="radio" name="sell" value="individual">Individual sellers</label>
+   <h4>Price (PKR)</h4>
+   <label><input type="radio" name="price" value="0-999999999" checked>Any price</label>
+   <label><input type="radio" name="price" value="0-100000">Under 100,000</label>
+   <label><input type="radio" name="price" value="100000-250000">100,000 – 250,000</label>
+   <label><input type="radio" name="price" value="250000-450000">250,000 – 450,000</label>
+   <label><input type="radio" name="price" value="450000-999999999">Over 450,000</label>
+   <h4>Storage</h4><div id="stF"></div>
+   <p><a id="clrF">Clear all filters</a></p>
+  </aside>
+  <div>
+   <div class="bar"><div><b id="rCount">0 results</b> <span id="rFor" class="seller"></span></div>
+    <div><button class="btn g fbtn" id="fbtn">Filters</button> <select id="sort" aria-label="Sort"><option value="feat">Sort by: Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option><option value="rate">Avg. Customer Review</option><option value="newest">Newest Arrivals</option></select></div></div>
+   <div class="grid" id="grid"></div>
+   <p class="seller" style="margin:14px 2px">Sample listings and prices for demonstration. Product and accessory photos from Pexels (free licence) and may show a similar model.</p>
+  </div>
+ </section>
+</main>
+
+<style>
+.page{max-width:1300px;margin:0 auto;padding:18px}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 300px;gap:24px;background:#fff;padding:20px}
+.pd .big{background:#f7f8f8;display:grid;place-items:center;min-height:380px}.pd .big img{width:100%;max-height:480px;object-fit:cover}
+.pd h1{font-size:24px;line-height:1.25;margin:0 0 6px;font-weight:400}
+.pd table{border-collapse:collapse;font-size:14px;margin:10px 0}.pd td{padding:4px 14px 4px 0;vertical-align:top}.pd td:first-child{font-weight:700}
+.buy{border:1px solid #d5d9d9;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px;align-self:start}
+.buy .instock{color:var(--grn);font-size:18px}
+.qty{padding:8px;border-radius:8px;border:1px solid #d5d9d9;background:#f0f2f2}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{border:1px solid #888;background:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;min-height:40px}.opts button.on{border:2px solid #007185;background:#edfdff}
+@media(max-width:1000px){.pd{grid-template-columns:1fr 1fr}.buy{grid-column:1/-1}}
+@media(max-width:640px){.pd{grid-template-columns:1fr;padding:12px}.pd .big{min-height:280px}}
+</style>
+<section class="page hide" id="v-product"></section>
+
+<style>
+.cartg{display:grid;grid-template-columns:1fr 300px;gap:18px}
+.ci{display:grid;grid-template-columns:150px 1fr auto;gap:16px;border-bottom:1px solid #ddd;padding:14px 0}
+.ci .th{background:#f7f8f8;height:150px;display:grid;place-items:center}.ci img{max-height:135px;max-width:90%}
+.ci .ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+@media(max-width:760px){.cartg{grid-template-columns:1fr}.ci{grid-template-columns:96px 1fr}.ci .th{height:100px}.ci img{max-height:90px}.ci .pr{grid-column:2}}
+</style>
+<section class="page hide" id="v-cart"></section>
+<section class="page hide" id="v-orders"></section>
+
+<style>
+.form{max-width:640px;margin:0 auto;background:#fff;border:1px solid #ddd;border-radius:8px;padding:22px}
+.form h1{font-size:26px;margin:0 0 12px;font-weight:400}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.fld label{font-weight:700;font-size:13px}
+.fld input,.fld select,.fld textarea{padding:9px;border:1px solid #888c8c;border-radius:4px;box-shadow:0 1px 0 #0001 inset}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.seg label{border:1px solid #d5d9d9;border-radius:8px;padding:12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.seg input{margin-top:3px;width:18px;height:18px}.seg label:has(input:checked){border:2px solid #e77600;background:#fef8f2}
+.seg small{display:block;color:var(--mut);font-weight:400}
+.err{color:var(--red);font-size:13px;min-height:18px}
+.ph{display:flex;gap:8px;flex-wrap:wrap}.ph img{width:70px;height:70px;object-fit:cover;border:1px solid #ddd}
+.lst{display:grid;gap:10px;margin-top:14px}.lst .row{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;border:1px solid #eee;padding:8px}
+.lst img{width:64px;height:64px;object-fit:contain;background:#f7f8f8}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.stats div{border:1px solid #ddd;border-radius:8px;padding:10px}.stats b{display:block;font-size:22px}
+@media(max-width:520px){.two,.seg{grid-template-columns:1fr}.form{padding:14px}}
+</style>
+<section class="page hide" id="v-account"></section>
+<section class="page hide" id="v-sell"></section>
+<section class="page hide" id="v-business"></section>
+<section class="page hide" id="v-prices"></section>
+<style>
+.svpage{max-width:1100px;margin:0 auto}
+.band2{background:linear-gradient(120deg,#232f3e,#37475a);color:#fff;padding:26px;border-radius:10px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;margin-bottom:16px;overflow:hidden}
+.band2 h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0 0 8px}.band2 p{margin:0;color:#dfe6ee}
+.band2 svg{width:100%;height:170px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.steps3 div{background:#fff;border-radius:8px;padding:14px;border-top:4px solid var(--org)}.steps3 b{display:block;font-size:16px;margin-bottom:2px}.steps3 span{font-size:14px;color:var(--mut)}
+.rtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.rtile{background:#fff;border:1px solid #d5d9d9;border-radius:8px;padding:12px;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s;font:inherit}
+.rtile:hover{transform:translateY(-3px)}.rtile.on{border:2px solid #e77600;background:#fef8f2}
+.rtile b{display:block;font-size:15px}.rtile span{font-size:13px;color:var(--mut)}
+.est{background:#f0f8f5;border:1px solid #9ad3bf;border-radius:8px;padding:12px;margin:10px 0}.est b{font-size:22px;color:var(--grn)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{position:relative;border:2px dashed #aab;border-radius:8px;height:130px;display:grid;place-items:center;text-align:center;cursor:pointer;background:#fafbfc;overflow:hidden;font-size:13px;color:var(--mut)}
+.slot:focus-within{outline:3px solid #ff9900}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot.ok{border-style:solid;border-color:var(--grn)}.slot .lb{position:relative;z-index:1;background:#fffd;padding:2px 8px;border-radius:4px}
+.slot.ok .lb{position:absolute;bottom:6px;left:6px;font-size:12px;color:var(--ink)}
+.req{color:var(--red)}
+.trk{list-style:none;display:flex;gap:4px;padding:0;margin:8px 0;flex-wrap:wrap}.trk li{flex:1 1 90px;font-size:11px;text-align:center;padding-top:8px;border-top:4px solid #ddd;color:var(--mut)}.trk li.d{border-color:var(--grn);color:var(--ink)}
+.req-card{border:1px solid #ddd;border-radius:8px;padding:12px;margin-bottom:10px;background:#fff}
+.req-card .ph img{width:64px;height:64px;cursor:zoom-in}
+.offer{background:#fff8e6;border:1px solid #ffd08a;border-radius:8px;padding:12px;margin-top:8px}.offer b.v{font-size:24px;color:#8a4b00}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:14px}.chk label{display:flex;gap:8px;align-items:center;min-height:32px}.chk input{width:18px;height:18px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{border:1px solid #d5d9d9;background:#fff;border-radius:20px;padding:8px 16px;cursor:pointer;min-height:40px}.tabs button.on{background:#232f3e;color:#fff}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#eef;color:#334}.pill.g{background:#e3f6ee;color:#056b4c}.pill.o{background:#fff1dc;color:#8a4b00}.pill.r{background:#fde8e8;color:#9b1c1c}
+@media(max-width:760px){.band2{grid-template-columns:1fr}.band2 svg{height:120px}.steps3{grid-template-columns:1fr}.rtiles{grid-template-columns:1fr 1fr}.slots{grid-template-columns:1fr 1fr}.chk{grid-template-columns:1fr}}
+</style>
+<section class="page hide" id="v-repair"></section>
+<section class="page hide" id="v-valuation"></section>
+<section class="page hide" id="v-staff"></section>
+
+<style>
+footer{background:var(--nav2);color:#ddd;margin-top:30px;font-size:14px}
+.totop{background:#37475a;color:#fff;text-align:center;padding:14px;cursor:pointer;display:block;width:100%;border:0}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1000px;margin:0 auto;padding:30px 20px}
+.fcols h5{color:#fff;font-size:16px;margin:0 0 8px}.fcols a{display:block;color:#ddd;padding:3px 0}
+.fbot{background:var(--nav);text-align:center;padding:18px;font-size:12px}
+@media(max-width:600px){.fcols{grid-template-columns:1fr 1fr}}
+/* animation layer */
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+@keyframes shine{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffd81488}50%{box-shadow:0 0 0 8px #ffd81400}}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sky{0%{background-position:0 0}100%{background-position:400px 0}}
+.slide img{animation:floatY 4.5s ease-in-out infinite}
+.slide h2,.slide p,.slide .btn{opacity:0;animation:rise .7s ease forwards}.slide p{animation-delay:.15s}.slide .btn{animation-delay:.3s;animation-name:rise}
+.slide .btn{animation:rise .7s .3s ease forwards,pulse 2s 1.2s infinite}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff5 0 2px,transparent 3px) 0 0/80px 80px,radial-gradient(circle at 60% 70%,#fff4 0 1.5px,transparent 2.5px) 0 0/120px 120px;animation:sky 30s linear infinite;pointer-events:none}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.pc{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}.pc:hover{transform:translateY(-6px);box-shadow:0 12px 26px #0002}
+.pc .im img{transition:transform .4s ease}.pc:hover .im img{transform:scale(1.08) rotate(-2deg)}
+.tag{background-image:linear-gradient(110deg,transparent 30%,#fff6 50%,transparent 70%);background-size:200% 100%;animation:shine 2.6s linear infinite}
+.btn{transition:transform .15s ease,filter .2s}.btn:hover{filter:brightness(.95);transform:translateY(-1px)}.btn:active{transform:scale(.96)}
+.cards .card{transition:transform .3s}.cards .card:hover{transform:translateY(-4px)}
+.quad img{transition:transform .3s}.quad a:hover img{transform:scale(1.1)}
+#cartN.pop{animation:pop .45s ease}
+.vin{animation:viewIn .45s ease}
+.modal .card{animation:viewIn .3s ease}
+.logo i{display:inline-block;transition:transform .3s}.logo:hover i{transform:rotate(-8deg) scale(1.1)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#232f3e;color:#fff;padding:12px 18px;border-radius:8px;transition:transform .25s;z-index:50;max-width:90vw}
+.toast.on{transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:40;padding:12px}
+.modal .card{max-width:420px;width:100%;border-radius:8px}
+</style>
+<footer>
+ <button class="totop" id="totop">Back to top</button>
+ <div class="fcols">
+  <div><h5>Get to Know Us</h5><a href="#business">About Phonezar</a><a href="#business">Careers</a><a href="#business">Press</a></div>
+  <div><h5>Make Money with Us</h5><a href="#sell">Sell your phone</a><a href="#business">Open a business store</a><a href="#sell">Trade-in</a></div>
+  <div><h5>Payment</h5><a>Cash on delivery</a><a>Debit &amp; credit cards</a><a>Easy installments</a></div>
+  <div><h5>Let Us Help You</h5><a href="#account">Your account</a><a href="#repair">Repair a phone</a><a href="#valuation">Phone valuation</a><a href="#prices">Manage prices</a><a href="#staff">Phonezar staff desk</a><a href="#orders">Your orders</a><a>Returns &amp; warranty</a></div>
+ </div>
+ <div class="fbot"><b style="font-size:18px">phone<span style="color:var(--acc)">zar</span></b><br>© 2026 Phonezar — new &amp; used mobile marketplace</div>
+</footer>
+<div class="toast" id="toast"></div>
+<div class="modal hide" id="modal"><div class="card" id="mbody"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pkr=n=>'Rs '+Math.round(n).toLocaleString('en-PK');
+const store={get(k,d){try{const v=localStorage.getItem('pz_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pz_'+k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* drawn handset pictures (no external images) */
+function phoneSVG(c1,c2,style){
+ const cam=style==='i'?'<rect x="52" y="20" width="58" height="58" rx="16" fill="#0003"/><circle cx="68" cy="36" r="11" fill="#111" stroke="#666" stroke-width="3"/><circle cx="68" cy="62" r="11" fill="#111" stroke="#666" stroke-width="3"/><circle cx="94" cy="49" r="11" fill="#111" stroke="#666" stroke-width="3"/>'
+ :style==='p'?'<rect x="12" y="44" width="116" height="30" rx="15" fill="#111d"/><circle cx="44" cy="59" r="9" fill="#333" stroke="#777" stroke-width="2"/><circle cx="70" cy="59" r="9" fill="#333" stroke="#777" stroke-width="2"/><circle cx="104" cy="59" r="5" fill="#ddd"/>'
+ :style==='r'?'<circle cx="70" cy="60" r="34" fill="#111d" stroke="#888" stroke-width="3"/><circle cx="58" cy="48" r="10" fill="#222" stroke="#666" stroke-width="2"/><circle cx="82" cy="48" r="10" fill="#222" stroke="#666" stroke-width="2"/><circle cx="70" cy="74" r="10" fill="#222" stroke="#666" stroke-width="2"/>'
+ :'<circle cx="34" cy="36" r="10" fill="#111" stroke="#777" stroke-width="3"/><circle cx="34" cy="64" r="10" fill="#111" stroke="#777" stroke-width="3"/><circle cx="34" cy="92" r="10" fill="#111" stroke="#777" stroke-width="3"/>';
+ const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2b4f"/><stop offset=".5" stop-color="#4b2e83"/><stop offset="1" stop-color="#e05d5d"/></linearGradient></defs><ellipse cx="125" cy="250" rx="95" ry="7" fill="#0002"/><g transform="translate(18 8) rotate(-6 70 120)"><rect x="0" y="0" width="140" height="236" rx="24" fill="url(#g)" stroke="#0003" stroke-width="2"/><rect x="3" y="3" width="134" height="230" rx="21" fill="none" stroke="#fff6" stroke-width="2"/>${cam}</g><g transform="translate(92 14) rotate(5 70 120)"><rect x="0" y="0" width="134" height="232" rx="24" fill="#111"/><rect x="5" y="5" width="124" height="222" rx="19" fill="url(#s)"/><rect x="52" y="12" width="30" height="9" rx="4.5" fill="#000"/><text x="67" y="70" fill="#fff" font-size="26" font-family="Arial" text-anchor="middle">9:41</text></g></svg>`;
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+}
+/* ===== REAL PHONE PHOTOS =====
+   Put your product photos in an "images" folder next to this file (or paste full image links),
+   then fill in the matching line below. Empty lines keep the drawn phone. */
+const PHOTOS={
+ p1:'https://images.pexels.com/photos/34624326/pexels-photo-34624326.jpeg?auto=compress&cs=tinysrgb&w=600',  // iPhone 17 Pro Max     e.g. 'images/iphone-17-pro-max.jpg'
+ p2:'https://images.pexels.com/photos/30466731/pexels-photo-30466731.jpeg?auto=compress&cs=tinysrgb&w=600',  // Galaxy S26 Ultra
+ p3:'https://images.pexels.com/photos/15802452/pexels-photo-15802452.jpeg?auto=compress&cs=tinysrgb&w=600',  // Pixel 10 Pro
+ p4:'https://images.pexels.com/photos/19060954/pexels-photo-19060954.jpeg?auto=compress&cs=tinysrgb&w=600',  // iPhone Air
+ p5:'https://images.pexels.com/photos/30165489/pexels-photo-30165489.jpeg?auto=compress&cs=tinysrgb&w=600',  // OnePlus 15
+ p6:'https://images.pexels.com/photos/19022731/pexels-photo-19022731.jpeg?auto=compress&cs=tinysrgb&w=600',  // Galaxy Z Fold7
+ p7:'https://images.pexels.com/photos/19060160/pexels-photo-19060160.jpeg?auto=compress&cs=tinysrgb&w=600',  // iPhone 15 Pro (used)
+ p8:'https://images.pexels.com/photos/32171260/pexels-photo-32171260.jpeg?auto=compress&cs=tinysrgb&w=600',  // Xiaomi 17 Pro Max
+ p9:'https://images.pexels.com/photos/11772526/pexels-photo-11772526.jpeg?auto=compress&cs=tinysrgb&w=600',  // Galaxy S24 (renewed)
+ p10:'https://images.pexels.com/photos/32218867/pexels-photo-32218867.jpeg?auto=compress&cs=tinysrgb&w=600', // Pixel 10
+ p11:'https://images.pexels.com/photos/19060767/pexels-photo-19060767.jpeg?auto=compress&cs=tinysrgb&w=600', // iPhone 17
+ p12:'https://images.pexels.com/photos/30466750/pexels-photo-30466750.jpeg?auto=compress&cs=tinysrgb&w=600', // Galaxy A56 (used)
+ p13:'https://images.pexels.com/photos/32890114/pexels-photo-32890114.jpeg?auto=compress&cs=tinysrgb&w=600', // Nothing Phone (3)
+ p14:'https://images.pexels.com/photos/32335307/pexels-photo-32335307.jpeg?auto=compress&cs=tinysrgb&w=600', // Galaxy Z Flip7
+ p15:'https://images.pexels.com/photos/10343719/pexels-photo-10343719.jpeg?auto=compress&cs=tinysrgb&w=600',  // OnePlus 13 (used)
+ a1:'https://images.pexels.com/photos/4097201/pexels-photo-4097201.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a2:'https://images.pexels.com/photos/4097203/pexels-photo-4097203.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a12:'https://images.pexels.com/photos/36012993/pexels-photo-36012993.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a3:'https://images.pexels.com/photos/3921704/pexels-photo-3921704.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a4:'https://images.pexels.com/photos/3921864/pexels-photo-3921864.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a5:'https://images.pexels.com/photos/8437210/pexels-photo-8437210.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a11:'https://images.pexels.com/photos/5942025/pexels-photo-5942025.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a6:'https://images.pexels.com/photos/7360460/pexels-photo-7360460.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a7:'https://images.pexels.com/photos/19784109/pexels-photo-19784109.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a8:'https://images.pexels.com/photos/7742506/pexels-photo-7742506.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a9:'https://images.pexels.com/photos/4631060/pexels-photo-4631060.jpeg?auto=compress&cs=tinysrgb&w=600',
+ a10:'https://images.pexels.com/photos/33488/pexels-photo-33488.jpeg?auto=compress&cs=tinysrgb&w=600' // accessories (photo links or images/ file names)
+};
+/* Product list: [id, brand, model, condition, storage GB, colour, PRICE, LIST PRICE (0 = none), rating, reviews, ...] — edit prices here to change them for every visitor */
+const SEED=[
+ ['p1','Apple','iPhone 17 Pro Max','new',256,'Cosmic Orange',489999,529999,4.7,3120,'i','#f08a3c','#c4561a','Phonezar','phonezar','6.9" Super Retina XDR ProMotion, A19 Pro, 48MP triple camera, aluminium unibody'],
+ ['p2','Samsung','Galaxy S26 Ultra','new',512,'Titanium Black',429999,469999,4.6,2210,'v','#3a3d44','#17181c','Phonezar','phonezar','6.9" QHD+ Dynamic AMOLED 2X, Snapdragon 8 Elite Gen 5 for Galaxy, 200MP camera, S Pen'],
+ ['p3','Google','Pixel 10 Pro','new',256,'Moonstone',299999,329999,4.5,980,'p','#8b97a6','#5b6675','Phonezar','phonezar','6.3" LTPO OLED, Tensor G5, 50MP triple camera, 7 years of OS updates'],
+ ['p4','Apple','iPhone Air','new',256,'Sky Blue',379999,0,4.3,1410,'i','#bcd6ee','#86a9cc','Phonezar','phonezar','5.6mm thin titanium design, 6.5" ProMotion display, A19 Pro, 48MP Fusion camera'],
+ ['p5','OnePlus','OnePlus 15','new',256,'Sand Storm',229999,249999,4.5,760,'r','#d9c7a8','#a8906b','Phonezar','phonezar','6.78" 165Hz AMOLED, Snapdragon 8 Elite Gen 5, 7300mAh battery, 120W charging'],
+ ['p6','Samsung','Galaxy Z Fold7','new',512,'Blue Shadow',519999,569999,4.4,640,'v','#2c3e5c','#14213a','Phonezar','phonezar','8" foldable main display, 200MP camera, 215g ultra-thin foldable'],
+ ['p7','Apple','iPhone 15 Pro (Used – Like New)','used',256,'Natural Titanium',214999,0,4.6,88,'i','#c9c2b6','#8e877b','Phonezar','phonezar','Battery health 91%, PTA approved, box and cable included, no scratches'],
+ ['p8','Xiaomi','Xiaomi 17 Pro Max','new',512,'Black',249999,279999,4.4,410,'r','#2b2b2b','#0c0c0c','Phonezar','phonezar','6.9" display, rear mini-screen, Snapdragon 8 Elite Gen 5, Leica-tuned cameras'],
+ ['p9','Samsung','Galaxy S24 (Renewed)','refurb',128,'Onyx Black',124999,159999,4.2,302,'v','#30333a','#121318','Phonezar','phonezar','Professionally inspected, new battery, 6-month seller warranty'],
+ ['p10','Google','Pixel 10','new',128,'Lemongrass',189999,0,4.4,520,'p','#d7e07a','#a3ad3a','Phonezar','phonezar','6.3" Actua display, Tensor G5, 5x telephoto camera, Pixelsnap magnets'],
+ ['p11','Apple','iPhone 17','new',256,'Lavender',309999,329999,4.6,2650,'i','#cdbfe6','#9b88c2','Phonezar','phonezar','6.3" ProMotion 120Hz, A19, 48MP Dual Fusion camera, Ceramic Shield 2'],
+ ['p12','Samsung','Galaxy A56 (Used)','used',256,'Awesome Lightgray',69999,0,4.1,41,'v','#e6e6e8','#b7b8bd','Phonezar','phonezar','Used 8 months, minor scuff on frame, charger included'],
+ ['p13','Nothing','Nothing Phone (3)','new',256,'White',179999,199999,4.3,330,'r','#f2f2f2','#c9c9c9','Phonezar','phonezar','Glyph Matrix rear display, Snapdragon 8s Gen 4, 50MP periscope'],
+ ['p14','Samsung','Galaxy Z Flip7','new',256,'Coral Red',279999,299999,4.3,390,'v','#e5735f','#b0412f','Phonezar','phonezar','4.1" FlexWindow cover screen, 6.9" main display, compact foldable'],
+ ['p15','OnePlus','OnePlus 13 (Used)','used',512,'Midnight Ocean',139999,0,4.4,27,'r','#1e3a5f','#0b1a2e','Phonezar','phonezar','Excellent condition, 1 year old, always in case, PTA approved']
+].map(a=>({id:a[0],brand:a[1],name:a[2],cond:a[3],storage:a[4],color:a[5],price:a[6],list:a[7],rating:a[8],reviews:a[9],img:PHOTOS[a[0]]||phoneSVG(a[11],a[12],a[10]),svg:phoneSVG(a[11],a[12],a[10]),seller:a[13],stype:a[14],desc:a[15],qty:a[3]==='used'?1:25,added:Date.now()-Number(a[0].slice(1))*86400000}));
+
+/* drawn accessory pictures */
+function accSVG(t,c){
+ const g={
+  charger:`<rect x="70" y="60" width="100" height="110" rx="18" fill="${c}" stroke="#0003" stroke-width="2"/><rect x="90" y="30" width="12" height="34" rx="3" fill="#bbb"/><rect x="138" y="30" width="12" height="34" rx="3" fill="#bbb"/><rect x="104" y="140" width="32" height="12" rx="6" fill="#0005"/><path d="M128 85l-16 26h14l-6 22 18-30h-14z" fill="#febd69"/>`,
+  power:`<rect x="55" y="40" width="130" height="170" rx="22" fill="${c}" stroke="#0003" stroke-width="2"/><rect x="75" y="60" width="90" height="10" rx="5" fill="#fff3"/><circle cx="95" cy="190" r="4" fill="#5fd38d"/><circle cx="110" cy="190" r="4" fill="#5fd38d"/><circle cx="125" cy="190" r="4" fill="#5fd38d"/><circle cx="140" cy="190" r="4" fill="#fff4"/><path d="M128 100l-18 32h16l-8 28 22-38h-16z" fill="#febd69"/>`,
+  buds:`<rect x="60" y="110" width="120" height="90" rx="40" fill="${c}" stroke="#0002" stroke-width="2"/><path d="M60 150h120" stroke="#0002" stroke-width="2"/><circle cx="120" cy="175" r="4" fill="#5fd38d"/><g fill="${c}" stroke="#0002" stroke-width="2"><ellipse cx="92" cy="80" rx="22" ry="26"/><rect x="84" y="90" width="14" height="40" rx="7"/><ellipse cx="150" cy="70" rx="22" ry="26"/><rect x="142" y="80" width="14" height="40" rx="7"/></g>`,
+  case:`<rect x="70" y="20" width="100" height="200" rx="22" fill="${c}" opacity=".85" stroke="#0003" stroke-width="3"/><rect x="82" y="32" width="46" height="46" rx="12" fill="none" stroke="#0004" stroke-width="3"/><circle cx="120" cy="140" r="30" fill="none" stroke="#fff8" stroke-width="3"/>`,
+  glass:`<rect x="55" y="25" width="100" height="195" rx="18" fill="${c}" opacity=".55" stroke="#7ab" stroke-width="2"/><rect x="85" y="20" width="100" height="195" rx="18" fill="${c}" opacity=".7" stroke="#7ab" stroke-width="2"/><path d="M100 50l60 60M100 80l40 40" stroke="#fff" stroke-width="5" opacity=".7"/>`,
+  cable:`<path d="M60 200c0-90 120-40 120-130" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/><rect x="45" y="195" width="30" height="40" rx="6" fill="#ddd" stroke="#0003"/><rect x="165" y="35" width="30" height="40" rx="6" fill="#ddd" stroke="#0003"/><rect x="172" y="22" width="16" height="16" rx="3" fill="#bbb"/><rect x="52" y="230" width="16" height="12" rx="2" fill="#bbb"/>`,
+  holder:`<rect x="110" y="120" width="20" height="90" rx="6" fill="${c}"/><ellipse cx="120" cy="215" rx="50" ry="12" fill="${c}"/><circle cx="120" cy="90" r="55" fill="${c}" stroke="#0003" stroke-width="2"/><circle cx="120" cy="90" r="38" fill="none" stroke="#febd69" stroke-width="6"/>`,
+  watch:`<rect x="95" y="10" width="50" height="60" rx="10" fill="${c}"/><rect x="95" y="170" width="50" height="60" rx="10" fill="${c}"/><circle cx="120" cy="120" r="58" fill="#222" stroke="#999" stroke-width="6"/><circle cx="120" cy="120" r="46" fill="#1d2b4f"/><text x="120" y="128" fill="#fff" font-size="24" font-family="Arial" text-anchor="middle">10:09</text>`};
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250"><ellipse cx="120" cy="240" rx="80" ry="6" fill="#0002"/>${g[t]}</svg>`);
+}
+const ACC=[
+ ['a1','Apple','20W USB-C Power Adapter','charger','#f4f4f4','White',6499,7999,4.7,5410,'Fast-charges iPhone 8 and later, Compact wall plug, USB-C port'],
+ ['a2','Samsung','45W Super Fast Charging Adapter','charger','#f2f2f2','White',7999,9499,4.6,2210,'Super Fast Charging 2.0, USB-C cable included, Works with Galaxy S and Z series'],
+ ['a12','Ugreen','65W 3-Port GaN Charger','charger','#eeeeee','White',8999,10999,4.6,980,'2 USB-C + 1 USB-A, Charges phone and laptop together, Small GaN design'],
+ ['a3','Anker','PowerCore 20,000mAh Power Bank','power','#1d2733','Black',11999,13999,4.7,3330,'Charges most phones 4+ times, 22.5W fast output, USB-C in and out'],
+ ['a4','Apple','AirPods Pro (2nd generation)','buds','#fafafa','White',64999,72999,4.8,4120,'Active noise cancellation, Adaptive audio, USB-C MagSafe case'],
+ ['a5','Samsung','Galaxy Buds3 Pro','buds','#d0d3d8','Silver',44999,49999,4.5,860,'Intelligent ANC, Hi-Fi 24-bit audio, Up to 30 hours with case'],
+ ['a11','Samsung','Galaxy Watch8 44mm','watch','#3b3f46','Graphite',89999,99999,4.5,540,'Health and sleep tracking, AMOLED display, Up to 40 hours battery'],
+ ['a6','Phonezar','Clear MagSafe Case for iPhone 17 Pro Max','case','#cfe3f5','Clear',3499,4999,4.4,1290,'Anti-yellowing clear back, Built-in MagSafe magnets, Raised camera lip'],
+ ['a7','Spigen','Tough Armor Case for Galaxy S26 Ultra','case','#2a2d33','Black',5499,6499,4.6,710,'Dual-layer drop protection, Built-in kickstand, S Pen friendly'],
+ ['a8','Phonezar','9H Tempered Glass Screen Protector (2-pack)','glass','#bfe4ff','Clear',1499,2499,4.3,3890,'9H hardness, Easy-fit alignment frame, Free fitting at any Phonezar store'],
+ ['a9','Baseus','USB-C to Lightning Cable 1m','cable','#dddddd','White',1999,2799,4.5,1460,'20W fast charging, Reinforced connectors, 10,000+ bend tested'],
+ ['a10','Phonezar','Magnetic Car Phone Holder','holder','#444444','Black',2999,3999,4.2,620,'Strong N52 magnets, Air-vent and dashboard mounts, 360° rotation']
+].map((a,i)=>({id:a[0],cat:'acc',brand:a[1],name:a[2],type:a[3],cond:'new',storage:0,color:a[5],price:a[6],list:a[7],rating:a[8],reviews:a[9],desc:a[10],img:PHOTOS[a[0]]||accSVG(a[3],a[4]),svg:accSVG(a[3],a[4]),seller:'Phonezar',stype:'phonezar',qty:50,bids:false,added:Date.now()-(20+i)*86400000}));
+const title=p=>p.cat==='acc'?`${p.brand} ${p.name}${p.color?', '+p.color:''}`:`${p.brand} ${p.name}, ${p.storage} GB, ${p.color}`;
+/* shared photo reader: shrinks photos before saving */
+const readImgs=(files,max,cb)=>{const fs=[...files].slice(0,max),out=[];if(!fs.length)return cb(out);let n=0;const fin=()=>{if(++n===fs.length)cb(out.filter(Boolean))};fs.forEach((f,i)=>{const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,560/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out[i]=c.toDataURL('image/jpeg',.72);fin()};im.onerror=fin;im.src=rd.result};rd.onerror=fin;rd.readAsDataURL(f)})};
+const fmtD=t=>new Date(t).toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'});
+
+let users=store.get('users',[]),me=store.get('me',null),mine=store.get('listings',[]),cart=store.get('cart',[]),orders=store.get('orders',[]);
+let PO=store.get('prices',{}),BIDS=store.get('bids',{});
+const bidsOf=id=>(BIDS[id]||[]).slice().sort((a,b)=>b.amt-a.amt);
+const minBid=p=>{const t=bidsOf(p.id)[0];return t?t.amt+1000:Math.max(1000,p.minBid||Math.round(p.price*0.7/1000)*1000)};
+const bidOk=p=>p.bids!==false&&!p.sold;
+const withP=p=>PO[p.id]?{...p,price:PO[p.id].price,list:PO[p.id].list}:p;
+const all=()=>[...mine.filter(x=>x.active!==false),...SEED.map(withP),...ACC.map(withP)];
+const byId=id=>all().find(p=>p.id===id);
+const user=()=>users.find(u=>u.email===me)||null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
+const stars=r=>'★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r));
+const condTag=c=>c==='new'?'':c==='used'?'<span class="tag u">Used</span>':'<span class="tag r">Renewed</span>';
+const sBadge=p=>p.stype==='phonezar'?'<span class="pzb">✓ Phonezar</span>':p.stype==='business'?'<span class="bz">Business</span>':'<span class="iv">Individual</span>';
+const sellerLine=p=>p.stype==='phonezar'?'Ships from and sold by <b>Phonezar</b>':'Sold by '+esc(p.seller);
+
+/* hero */
+const HERO=[['Latest flagships are here','Pre-order the newest iPhone, Galaxy and Pixel with free delivery','#f08a3c','#c4561a','i','new'],['What is your phone worth?','Upload photos — Phonezar inspects them and gives you its market value','#2c3e5c','#14213a','v','valuation'],['Cracked screen? Weak battery?','Book a repair at a Phonezar store or get free pickup','#e5735f','#b0412f','r','repair'],['Renewed phones, up to 40% off','Inspected, warrantied and ready to go','#d7e07a','#a3ad3a','p','refurb']];
+$('#slides').innerHTML=HERO.map(h=>`<div class="slide"><div><h2>${h[0]}</h2><p>${h[1]}</p><button class="btn" data-go="${h[5]}">${({valuation:'Get my valuation',repair:'Book a repair'})[h[5]]||'Shop now'}</button></div><img alt="" src="${phoneSVG(h[2],h[3],h[4])}" style="width:100%;height:clamp(150px,26vw,330px)"></div>`).join('');
+const sl=$('#slides');const step=d=>{const w=sl.clientWidth,i=Math.round(sl.scrollLeft/w);sl.scrollTo({left:((i+d+HERO.length)%HERO.length)*w,behavior:'smooth'})};
+$('#hl').onclick=()=>step(-1);$('#hr').onclick=()=>step(1);
+const auto=setInterval(()=>{if(!$('#v-home').classList.contains('hide')&&!document.hidden)step(1)},6000);
+sl.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;if(v==='valuation'||v==='repair')location.hash=v;else{F.cond=[v];syncF();renderGrid();$('#grid').scrollIntoView({behavior:'smooth'})}});
+
+function homeCards(){
+ const q=(t,items,link,lt)=>`<div class="card"><h3>${t}</h3><div class="quad">${items.map(p=>`<a data-id="${p.id}"><div class="th"><img src="${p.img}" alt="" style="max-height:84px"></div>${esc((p.cat==='acc'?p.name:p.name.split(' (')[0]).slice(0,34))}</a>`).join('')}</div><p style="margin:10px 0 0"><a ${link}>${lt}</a></p></div>`;
+ const u=user();
+ $('#hcards').innerHTML=q('New arrivals',SEED.filter(p=>p.cond==='new').slice(0,4).map(withP),'data-f="new"','Shop new phones')+q('Used phones',all().filter(p=>p.cond==='used'&&p.cat!=='acc').slice(0,4),'data-f="used"','See all used')+q('Top accessories',ACC.slice(0,4).map(withP),'data-f="acc"','Shop all accessories')+
+ `<div class="card"><h3>${u?'Hi '+esc(u.name.split(' ')[0]):'Sign in for the best experience'}</h3>${u?`<p>You have a <b>${u.type==='business'?'Business':'Individual'}</b> account.</p><button class="btn w" data-h="sell">List a phone</button>`:`<button class="btn w" data-h="account">Sign in securely</button><p style="font-size:14px">New here? <a data-h="account">Create an individual or business account</a></p>`}</div>`+
+ '';
+}
+
+/* filters */
+const F={q:'',cond:[],brand:[],stype:'',price:[0,1e12],storage:[],sort:'feat',deals:false,cat:''};
+function buildFilters(){
+ const b=[...new Set(all().map(p=>p.brand))].sort(),s=[...new Set(all().map(p=>p.storage).filter(Boolean))].sort((a,c)=>a-c);
+ $('#brandF').innerHTML=b.map(x=>`<label><input type="checkbox" name="brand" value="${esc(x)}">${esc(x)}</label>`).join('');
+ $('#stF').innerHTML=s.map(x=>`<label><input type="checkbox" name="storage" value="${x}">${x>=1024?x/1024+' TB':x+' GB'}</label>`).join('');
+ syncF();
+}
+function syncF(){$$('[name=cond]').forEach(i=>i.checked=F.cond.includes(i.value));$$('[name=brand]').forEach(i=>i.checked=F.brand.includes(i.value));$$('[name=storage]').forEach(i=>i.checked=F.storage.includes(+i.value));$$('[name=sell]').forEach(i=>i.checked=i.value===F.stype);$('#sQ').value=F.q;$('#sort').value=F.sort}
+$('#side').addEventListener('change',()=>{F.cond=$$('[name=cond]:checked').map(i=>i.value);F.brand=$$('[name=brand]:checked').map(i=>i.value);F.storage=$$('[name=storage]:checked').map(i=>+i.value);F.stype=$('[name=sell]:checked').value;F.price=$('[name=price]:checked').value.split('-').map(Number);renderGrid()});
+$('#clrF').onclick=()=>{Object.assign(F,{q:'',cond:[],brand:[],stype:'',price:[0,1e12],storage:[],deals:false,cat:''});$$('[name=price]')[0].checked=true;syncF();renderGrid()};
+$('#sort').onchange=e=>{F.sort=e.target.value;renderGrid()};
+$('#fbtn').onclick=()=>$('#side').classList.toggle('open');
+function renderGrid(){
+ let r=all().filter(p=>{const t=(p.brand+' '+p.name+' '+p.color+' '+p.seller).toLowerCase();return(!F.q||F.q.toLowerCase().split(/\s+/).every(w=>t.includes(w)))&&(!F.cond.length||F.cond.includes(p.cond))&&(!F.brand.length||F.brand.includes(p.brand))&&(!F.storage.length||F.storage.includes(p.storage))&&(!F.stype||p.stype===F.stype)&&p.price>=F.price[0]&&p.price<=F.price[1]&&(!F.deals||p.list>p.price)&&(!F.cat||(F.cat==='acc'?p.cat==='acc':p.cat!=='acc'))});
+ const S={lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,rate:(a,b)=>b.rating-a.rating,newest:(a,b)=>b.added-a.added,feat:(a,b)=>(a.cat==='acc')-(b.cat==='acc')||b.reviews-a.reviews};r.sort(S[F.sort]);
+ $('#rCount').textContent=r.length+' result'+(r.length===1?'':'s');$('#rFor').textContent=F.q?'for "'+F.q+'"':F.deals?"in Today's Deals":F.cat==='acc'?'in Accessories':'';
+ $('#grid').innerHTML=r.length?r.map(p=>{const off=p.list>p.price?Math.round(100-p.price/p.list*100):0;return`<article class="pc" data-id="${esc(p.id)}"><div class="im">${off?`<span class="tag">${off}% off</span>`:condTag(p.cond)}<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div><div class="bd"><div class="t">${esc(title(p))}</div><div class="st">${stars(p.rating)} <small>${p.reviews.toLocaleString()}</small></div><div class="pr">${pkr(p.price)}${p.list>p.price?` <s>${pkr(p.list)}</s>`:''}</div>${bidOk(p)?`<div class="bidb">${bidsOf(p.id).length?`Top bid ${pkr(bidsOf(p.id)[0].amt)} · ${bidsOf(p.id).length} bid${bidsOf(p.id).length>1?'s':''}`:'Accepting bids'}</div>`:''}<div class="fast"><b>✓fast</b> FREE delivery in 2–3 days</div><div class="seller">${p.stype==='phonezar'?'Sold by Phonezar':'by '+esc(p.seller)}${sBadge(p)}</div><button class="btn" data-add="${esc(p.id)}">Add to cart</button></div></article>`}).join(''):'<div class="card">Nothing matches these filters. <a id="clr2">Clear filters</a></div>';
+ const c2=$('#clr2');if(c2)c2.onclick=()=>$('#clrF').click();
+}
+$('#srch').onsubmit=e=>{e.preventDefault();F.q=$('#sQ').value.trim();const c=$('#sCat').value;F.cat=c==='acc'?'acc':'';F.cond=c&&c!=='acc'?[c]:[];syncF();location.hash='home';renderGrid();setTimeout(()=>$('.bar').scrollIntoView({behavior:'smooth'}),50)};
+
+/* cart */
+const saveCart=()=>{store.set('cart',cart);$('#cartN').textContent=cart.reduce((a,c)=>a+c.q,0)};
+function addCart(id,q=1){const p=byId(id);if(!p)return;const c=cart.find(x=>x.id===id);const max=p.qty||1;if(c)c.q=Math.min(max,c.q+q);else cart.push({id,q:Math.min(max,q)});saveCart();const n=$('#cartN');n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');toast('Added to cart: '+p.name)}
+function renderCart(){
+ const items=cart.map(c=>({...c,p:byId(c.id)})).filter(c=>c.p),sub=items.reduce((a,c)=>a+c.p.price*c.q,0),n=items.reduce((a,c)=>a+c.q,0);
+ $('#v-cart').innerHTML=`<div class="cartg"><div class="card"><h1 style="font-weight:400;margin:0">Shopping Cart</h1>${items.length?items.map(c=>`<div class="ci"><div class="th"><img src="${esc(c.p.img)}" alt=""></div><div><a data-id="${esc(c.id)}" style="color:var(--ink);font-size:17px">${esc(title(c.p))}</a><div style="color:var(--grn);font-size:13px">In stock</div><div class="seller">${sellerLine(c.p)}${sBadge(c.p)}</div><div class="ctl"><select class="qty" data-cq="${esc(c.id)}">${Array.from({length:Math.min(10,c.p.qty||1)},(_,i)=>`<option ${i+1===c.q?'selected':''}>${i+1}</option>`).join('')}</select> | <a data-rm="${esc(c.id)}">Delete</a></div></div><div class="pr"><b>${pkr(c.p.price)}</b></div></div>`).join(''):'<p>Your cart is empty. <a href="#home">Continue shopping</a></p>'}<p style="text-align:right;font-size:18px">Subtotal (${n} item${n===1?'':'s'}): <b>${pkr(sub)}</b></p></div>
+ <div class="card" style="align-self:start"><p style="color:var(--grn);font-size:13px">✓ Your order qualifies for FREE delivery.</p><p style="font-size:18px">Subtotal (${n} items): <b>${pkr(sub)}</b></p><button class="btn w" id="chk" ${items.length?'':'disabled'}>Proceed to checkout</button></div></div>`;
+}
+function checkout(){
+ const u=user();if(!u){toast('Please sign in to check out');location.hash='account';return}
+ const items=cart.map(c=>({...c,p:byId(c.id)})).filter(c=>c.p),sub=items.reduce((a,c)=>a+c.p.price*c.q,0);
+ modal(`<h2 style="margin-top:0;font-weight:400">Checkout</h2><form id="cf"><div class="fld"><label for="ca">Delivery address</label><textarea id="ca" rows="2" required>${esc(u.address||'')}</textarea></div><div class="fld"><label for="cpay">Payment method</label><select id="cpay"><option>Cash on delivery</option><option>Debit / credit card</option><option>Bank transfer</option></select></div><p>Order total: <b>${pkr(sub)}</b></p><button class="btn o w">Place your order</button> <button type="button" class="btn g w" style="margin-top:8px" data-close>Cancel</button></form>`);
+ $('#cf').onsubmit=e=>{e.preventDefault();orders.unshift({id:'PZ-'+Date.now().toString().slice(-8),at:Date.now(),by:u.email,items:items.map(c=>({id:c.id,name:c.p.brand+' '+c.p.name,q:c.q,price:c.p.price,seller:c.p.seller})),total:sub,pay:$('#cpay').value,addr:$('#ca').value});store.set('orders',orders);cart=[];saveCart();closeModal();location.hash='orders';toast('Order placed — thank you!')};
+}
+function renderOrders(){
+ const u=user(),os=orders.filter(o=>u&&o.by===u.email);
+ $('#v-orders').innerHTML=`<div class="card"><h1 style="font-weight:400;margin-top:0">Your Orders</h1>${!u?'<p><a href="#account">Sign in</a> to see your orders.</p>':os.length?os.map(o=>`<div style="border:1px solid #ddd;border-radius:8px;margin-bottom:12px"><div style="background:#f0f2f2;padding:10px;font-size:13px;display:flex;gap:20px;flex-wrap:wrap"><span>ORDER PLACED<br><b>${new Date(o.at).toLocaleDateString()}</b></span><span>TOTAL<br><b>${pkr(o.total)}</b></span><span>PAYMENT<br><b>${esc(o.pay)}</b></span><span>ORDER #<br><b>${esc(o.id)}</b></span></div><div style="padding:10px">${o.items.map(i=>`<div>${i.q} × ${esc(i.name)} — ${pkr(i.price)} <span class="seller">(${esc(i.seller)})</span></div>`).join('')}<p style="color:var(--grn);margin:6px 0 0">Preparing for dispatch</p></div></div>`).join(''):'<p>No orders yet. <a href="#home">Start shopping</a></p>'}</div>`;
+}
+
+/* product page */
+function renderProduct(id){
+ const p=byId(id);if(!p){location.hash='home';return}
+ const imgs=p.photos&&p.photos.length?p.photos:[p.img],off=p.list>p.price?Math.round(100-p.price/p.list*100):0;
+ $('#v-product').innerHTML=`<p class="seller"><a href="#home">${p.cat==='acc'?'Accessories':'Mobile Phones'}</a> › ${esc(p.brand)} › ${p.cat==='acc'?'New':p.cond==='new'?'New':p.cond==='used'?'Used':'Renewed'}</p><div class="pd"><div><div class="big"><img id="bigI" src="${esc(imgs[0])}" alt="${esc(p.name)}"></div>${imgs.length>1?`<div class="ph" style="margin-top:8px">${imgs.map(s=>`<img src="${esc(s)}" alt="" data-thumb>`).join('')}</div>`:''}</div>
+ <div><h1>${esc(title(p))}</h1><a>${p.stype==='phonezar'?'Visit the Phonezar store':'Visit the '+esc(p.seller)+' store'}</a>${sBadge(p)}<div class="st" style="margin:6px 0">${p.rating.toFixed(1)} ${stars(p.rating)} <small>${p.reviews.toLocaleString()} ratings</small></div><hr>${off?`<span style="color:var(--red);font-size:24px">-${off}%</span> `:''}<span class="pr" style="font-size:28px">${pkr(p.price)}</span>${off?`<div class="seller">List price: <s>${pkr(p.list)}</s></div>`:''}<div class="seller">Inclusive of all taxes · EMI available</div>
+ <table><tr><td>Brand</td><td>${esc(p.brand)}</td></tr><tr><td>Model</td><td>${esc(p.name)}</td></tr><tr><td>Condition</td><td>${p.cat==='acc'?'New, original packaging':p.cond==='new'?'New, sealed box':p.cond==='used'?(p.stype==='phonezar'?'Phonezar Certified Used – inspected &amp; tested':'Used'+(p.grade?' – '+esc(p.grade):'')):'Renewed'}</td></tr>${p.cat==='acc'?'':`<tr><td>Storage</td><td>${p.storage} GB</td></tr>`}<tr><td>Colour</td><td>${esc(p.color)}</td></tr><tr><td>Seller</td><td>${p.stype==='phonezar'?'Phonezar (official store) · 7-day replacement &amp; warranty':esc(p.seller)+' ('+(p.stype==='business'?'Business account':'Individual seller')+')'}</td></tr></table>
+ <h3 style="margin-bottom:4px">About this item</h3><ul style="margin-top:0">${esc(p.desc).split(/,\s*|\n/).filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="buy"><span class="pr" style="font-size:26px">${pkr(p.price)}</span><div class="fast"><b>✓fast</b> FREE delivery <b style="color:var(--ink);font-style:normal">in 2–3 days</b></div><div class="seller">📍 Deliver to ${esc($('#locTxt').textContent)}</div><span class="instock">${(p.qty||1)>1?'In Stock':'Only 1 left'}</span><label>Quantity: <select class="qty" id="pq">${Array.from({length:Math.min(10,p.qty||1)},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><button class="btn w" data-add="${esc(p.id)}" data-useq>Add to Cart</button><button class="btn o w" id="buyNow">Buy Now</button>${bidOk(p)?`<div class="bidbox"><b>Place a bid</b><div class="seller">${bidsOf(p.id).length?`Highest bid <b style="color:var(--ink)">${pkr(bidsOf(p.id)[0].amt)}</b> · ${bidsOf(p.id).length} bid(s)`:'No bids yet — be the first'}</div><input type="number" id="bidIn" inputmode="numeric" min="${minBid(p)}" placeholder="Rs ${minBid(p).toLocaleString('en-PK')} or more" aria-label="Your bid"><button class="btn o w" id="bidGo">Place bid</button><div class="err" id="bidErr"></div>${bidsOf(p.id).length?`<div class="bidl">${bidsOf(p.id).map(b=>`<div><span>${esc(b.name)}</span><b>${pkr(b.amt)}</b></div>`).join('')}</div>`:''}<div class="seller">The seller can accept any bid; you'll get the phone at your bid price.</div></div>`:p.sold?'<div class="err">Sold via accepted bid</div>':''}
+ <div class="seller">${sellerLine(p)}<br>Returns: 7-day replacement</div></div></div>`;
+ $('#buyNow').onclick=()=>{addCart(p.id,+$('#pq').value);location.hash='cart'};
+ const bg=$('#bidGo');if(bg)bg.onclick=()=>{const u=user(),v=+$('#bidIn').value,er=$('#bidErr');
+  if(!u){try{sessionStorage.pzNext='p-'+p.id}catch(x){}toast('Sign in to place a bid');location.hash='account';return}
+  if(p.owner===u.email)return er.textContent="You can't bid on your own listing.";
+  if(!(v>=minBid(p)))return er.textContent='Your bid must be at least '+pkr(minBid(p))+'.';
+  if(v>=p.price)return er.textContent='That is at or above the Buy Now price — just use Buy Now.';
+  (BIDS[p.id]=BIDS[p.id]||[]).push({by:u.email,name:u.name.split(' ')[0]+' '+((u.name.split(' ')[1]||'')[0]||'')+'.',amt:v,at:Date.now()});store.set('bids',BIDS);renderGrid();renderProduct(p.id);toast('Bid placed: '+pkr(v))};
+ scrollTo(0,0);
+}
+
+/* accounts */
+function renderAccount(){
+ const u=user(),v=$('#v-account');
+ if(u){const ls=mine.filter(l=>l.owner===u.email);v.innerHTML=`<div class="form"><h1>Your Account</h1><p><b>${esc(u.name)}</b> · ${esc(u.email)}<br>${u.type==='business'?`<span class="bz">Business</span> ${esc(u.company)} · Tax ID ${esc(u.ntn)}`:'<span class="iv">Individual</span> Personal seller &amp; buyer'}</p><div class="stats"><div><b>${ls.length}</b>Listings</div><div><b>${orders.filter(o=>o.by===u.email).length}</b>Orders</div><div><b>${orders.reduce((a,o)=>a+o.items.filter(i=>ls.some(l=>l.id===i.id)).reduce((s,i)=>s+i.q,0),0)}</b>Units sold</div></div><p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-h="sell">Sell a phone</button> <button class="btn g" data-h="orders">Your orders</button> <button class="btn g" data-h="repair">Your repairs (${repairs.filter(r=>r.by===u.email).length})</button> <button class="btn g" data-h="valuation">Your valuations (${vals.filter(r=>r.by===u.email).length})</button> <button class="btn g" id="out">Sign out</button></p></div>`;$('#out').onclick=()=>{me=null;store.set('me',null);hdr();toast('Signed out');renderAccount()};return}
+ v.innerHTML=`<div class="form"><h1 id="aT">Sign in</h1><div class="seg" style="grid-template-columns:1fr 1fr"><button class="btn g" id="tIn">Sign in</button><button class="btn g" id="tUp">Create account</button></div><form id="af" novalidate><div id="upF" class="hide"><p style="margin:0 0 6px;font-weight:700">Account type</p><div class="seg"><label><input type="radio" name="atype" value="individual" checked><span>Individual<small>Buy phones and sell your own used or new handsets.</small></span></label><label><input type="radio" name="atype" value="business"><span>Business<small>Mobile shops &amp; distributors: verified store, bulk stock, tax invoices.</small></span></label></div><div class="fld"><label for="aN">Your name</label><input id="aN" autocomplete="name"></div><div id="bizF" class="hide"><div class="two"><div class="fld"><label for="aC">Business name</label><input id="aC" autocomplete="organization"></div><div class="fld"><label for="aX">NTN / Tax ID</label><input id="aX"></div></div><div class="fld"><label for="aAd">Business address</label><input id="aAd" autocomplete="street-address"></div></div><div class="fld"><label for="aP">Mobile number</label><input id="aP" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></div></div><div class="fld"><label for="aE">Email</label><input id="aE" type="email" autocomplete="email"></div><div class="fld"><label for="aW">Password</label><input id="aW" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div><div class="err" id="aErr"></div><button class="btn w" id="aGo">Sign in</button></form><p class="seller">Demo only: accounts are stored in this browser.</p></div>`;
+ let up=false;const mode=m=>{up=m;$('#upF').classList.toggle('hide',!m);$('#aT').textContent=m?'Create account':'Sign in';$('#aGo').textContent=m?'Create your Phonezar account':'Sign in';$('#tUp').style.borderColor=m?'#e77600':'';$('#tIn').style.borderColor=m?'':'#e77600'};mode(false);
+ $('#tIn').onclick=()=>mode(false);$('#tUp').onclick=()=>mode(true);
+ $('#af').addEventListener('change',()=>$('#bizF').classList.toggle('hide',$('[name=atype]:checked').value!=='business'));
+ $('#af').onsubmit=e=>{e.preventDefault();const em=$('#aE').value.trim().toLowerCase(),pw=$('#aW').value,er=$('#aErr');
+  if(!/^\S+@\S+\.\S+$/.test(em))return er.textContent='Enter a valid email address.';if(pw.length<6)return er.textContent='Password must be at least 6 characters.';
+  if(!up){const u=users.find(x=>x.email===em&&x.pw===btoa(pw));if(!u)return er.textContent='Email or password is incorrect.';me=em}
+  else{if(users.some(x=>x.email===em))return er.textContent='An account with this email already exists.';const t=$('[name=atype]:checked').value,n=$('#aN').value.trim();if(!n)return er.textContent='Enter your name.';
+   const u={email:em,pw:btoa(pw),name:n,type:t,phone:$('#aP').value.trim(),created:Date.now()};if(t==='business'){u.company=$('#aC').value.trim();u.ntn=$('#aX').value.trim();u.address=$('#aAd').value.trim();if(!u.company||!u.ntn)return er.textContent='Business name and NTN / Tax ID are required.'}users.push(u);store.set('users',users);me=em}
+  store.set('me',me);hdr();toast('Welcome, '+user().name.split(' ')[0]);location.hash=sessionStorage.pzNext||'account';try{delete sessionStorage.pzNext}catch(x){}};
+}
+
+/* sell */
+function renderSell(){
+ const u=user(),v=$('#v-sell');
+ if(!u){v.innerHTML=`<div class="form"><h1>Sell on Phonezar</h1><p>Sell new or used phones to thousands of buyers. Choose an <b>Individual</b> account to sell your own phone, or a <b>Business</b> account to run a verified store with bulk stock.</p><button class="btn w" id="sgo">Sign in or create an account to sell</button></div>`;$('#sgo').onclick=()=>{try{sessionStorage.pzNext='sell'}catch(x){}location.hash='account'};return}
+ const biz=u.type==='business',ls=mine.filter(l=>l.owner===u.email);let photos=[];
+ v.innerHTML=`<div class="form"><h1>List a phone for sale</h1><p class="seller">Selling as ${biz?`<span class="bz">Business</span> ${esc(u.company)}`:`<span class="iv">Individual</span> ${esc(u.name)}`}</p><form id="sf"><div class="two"><div class="fld"><label for="sB">Brand</label><select id="sB">${['Apple','Samsung','Google','OnePlus','Xiaomi','Nothing','Oppo','Vivo','Realme','Infinix','Tecno','Motorola','Other'].map(b=>`<option>${b}</option>`).join('')}</select></div><div class="fld"><label for="sM">Model</label><input id="sM" placeholder="e.g. Galaxy S25" required></div></div>
+ <div class="fld"><label>Condition</label><div class="seg" style="margin:0"><label><input type="radio" name="scond" value="new" ${biz?'checked':''}><span>New<small>Sealed box, never used</small></span></label><label><input type="radio" name="scond" value="used" ${biz?'':'checked'}><span>Used<small>Pre-owned, working</small></span></label></div></div>
+ <div class="two"><div class="fld" id="gradeW"><label for="sG">Used grade</label><select id="sG"><option>Like New</option><option>Very Good</option><option>Good</option><option>Fair</option></select></div><div class="fld"><label for="sS">Storage</label><select id="sS">${[64,128,256,512,1024].map(s=>`<option value="${s}" ${s===256?'selected':''}>${s>=1024?'1 TB':s+' GB'}</option>`).join('')}</select></div></div>
+ <div class="two"><div class="fld"><label for="sCl">Colour</label><input id="sCl" placeholder="e.g. Black"></div><div class="fld"><label for="sP">Price (PKR)</label><input id="sP" type="number" min="1000" inputmode="numeric" required></div></div>
+ ${biz?`<div class="two"><div class="fld"><label for="sQ2">Stock quantity</label><input id="sQ2" type="number" min="1" value="10"></div><div class="fld"><label for="sL">List price / MRP (optional)</label><input id="sL" type="number" min="0"></div></div>`:''}
+ <div class="two"><label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px"><input type="checkbox" id="sBid" checked style="width:20px;height:20px">Allow buyers to bid</label><div class="fld"><label for="sMB">Minimum bid (optional)</label><input id="sMB" type="number" min="1000" placeholder="70% of price"></div></div>
+ <div class="fld"><label for="sD">Description</label><textarea id="sD" rows="3" placeholder="Battery health, PTA status, accessories, warranty…"></textarea></div>
+ <div class="fld"><label for="sF">Photos (up to 4)</label><input id="sF" type="file" accept="image/*" multiple><div class="ph" id="sPh"></div></div>
+ <div class="err" id="sErr"></div><button class="btn w">Publish listing</button></form>
+ <h2 style="font-weight:400;margin-bottom:0">Your listings (${ls.length})</h2><div class="lst">${ls.length?ls.map(l=>`<div class="row"><img src="${esc(l.img)}" alt=""><div><a data-id="${esc(l.id)}">${esc(l.brand)} ${esc(l.name)}</a><div class="seller">${pkr(l.price)} · ${l.cond} · qty ${l.qty} · ${l.sold?'Sold':l.active===false?'Paused':'Live'}</div>${l.bids!==false?`<div class="bidl">${bidsOf(l.id).length?bidsOf(l.id).map((b,i)=>`<div><span>${esc(b.name)} — <b>${pkr(b.amt)}</b></span>${l.sold?'':`<a data-acc="${esc(l.id)}" data-bi="${i}">Accept</a>`}</div>`).join(''):'<span class="seller">No bids yet</span>'}</div>`:''}</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input type="number" min="1000" value="${l.price}" data-lp="${esc(l.id)}" aria-label="Price" style="width:110px;padding:6px;border:1px solid #888;border-radius:4px"><button class="btn g" data-lps="${esc(l.id)}" style="min-height:36px;padding:6px 10px">Save price</button> <a data-tog="${esc(l.id)}">${l.active===false?'Resume':'Pause'}</a> · <a data-del="${esc(l.id)}">Delete</a></div></div>`).join(''):'<p class="seller">No listings yet.</p>'}</div></div>`;
+ const g=()=>$('#gradeW').style.visibility=$('[name=scond]:checked').value==='used'?'visible':'hidden';g();$$('[name=scond]').forEach(r=>r.onchange=g);
+ $('#sF').onchange=e=>{photos=[];const fs=[...e.target.files].slice(0,4);$('#sPh').innerHTML='';fs.forEach(f=>{const im=new Image();const rd=new FileReader();rd.onload=()=>{im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.8);photos.push(d);$('#sPh').insertAdjacentHTML('beforeend',`<img src="${d}" alt="">`)};im.src=rd.result};rd.readAsDataURL(f)})};
+ $('#sf').onsubmit=e=>{e.preventDefault();const m=$('#sM').value.trim(),pr=+$('#sP').value,cond=$('[name=scond]:checked').value;if(!m||pr<1000)return $('#sErr').textContent='Enter a model and a price of at least Rs 1,000.';
+  const cols=[['#3a3d44','#17181c'],['#c9c2b6','#8e877b'],['#2c3e5c','#14213a'],['#cdbfe6','#9b88c2']][mine.length%4];
+  const l={id:'u'+Date.now(),owner:u.email,brand:$('#sB').value,name:m+(cond==='used'?' (Used – '+$('#sG').value+')':''),cond,grade:cond==='used'?$('#sG').value:'',storage:+$('#sS').value,color:$('#sCl').value.trim()||'Black',price:pr,list:biz?+($('#sL').value||0):0,rating:0,reviews:0,seller:biz?u.company:u.name.split(' ')[0]+' '+(u.name.split(' ')[1]||'').charAt(0)+'.',stype:u.type,desc:$('#sD').value.trim()||'Listed by seller',qty:biz?Math.max(1,+$('#sQ2').value||1):1,bids:$('#sBid').checked,minBid:+$('#sMB').value||0,photos,img:photos[0]||phoneSVG(cols[0],cols[1],'v'),added:Date.now(),active:true};
+  mine.unshift(l);store.set('listings',mine);buildFilters();renderGrid();homeCards();toast('Your listing is live');renderSell()};
+}
+v_sellHandlers();function v_sellHandlers(){$('#v-sell').addEventListener('click',e=>{const ac=e.target.closest('[data-acc]');if(ac){const l=mine.find(x=>x.id===ac.dataset.acc),b=bidsOf(l.id)[+ac.dataset.bi];orders.unshift({id:'PZ-'+Date.now().toString().slice(-8),at:Date.now(),by:b.by,items:[{id:l.id,name:l.brand+' '+l.name,q:1,price:b.amt,seller:l.seller}],total:b.amt,pay:'Accepted bid — cash on delivery',addr:''});store.set('orders',orders);if(l.qty>1)l.qty--;else{l.sold=true;l.active=false}BIDS[l.id]=(BIDS[l.id]||[]).filter(x=>x!==b);store.set('bids',BIDS);store.set('listings',mine);buildFilters();renderGrid();renderSell();toast('Bid accepted — order created for '+b.name);return}
+const sv=e.target.closest('[data-lps]');if(sv){const l=mine.find(x=>x.id===sv.dataset.lps),v=+document.querySelector(`[data-lp="${CSS.escape(sv.dataset.lps)}"]`).value;if(!(v>=1000)){toast('Price must be at least Rs 1,000');return}l.price=v;store.set('listings',mine);renderGrid();renderSell();toast('Price updated to '+pkr(v));return}
+const t=e.target.closest('[data-del],[data-tog]');if(!t)return;if(t.dataset.del){mine=mine.filter(l=>l.id!==t.dataset.del);cart=cart.filter(c=>c.id!==t.dataset.del);saveCart()}else{const l=mine.find(x=>x.id===t.dataset.tog);l.active=l.active===false}store.set('listings',mine);buildFilters();renderGrid();renderSell()})}
+
+function renderBusiness(){
+ $('#v-business').innerHTML=`<div class="form" style="max-width:860px"><h1>Phonezar Business</h1><p>Open a verified storefront for your mobile shop or distribution business.</p><div class="stats"><div><b>Bulk</b>List stock in quantity, one listing</div><div><b>Verified</b>Business badge on every listing</div><div><b>Invoices</b>NTN shown on orders</div></div><h3>Individual vs Business accounts</h3><table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="text-align:left;border-bottom:1px solid #ddd"><th style="padding:6px 0">Feature</th><th>Individual</th><th>Business</th></tr><tr><td>Buy phones</td><td>✓</td><td>✓</td></tr><tr><td>Sell used phones</td><td>✓</td><td>✓</td></tr><tr><td>Sell new phones</td><td>✓</td><td>✓</td></tr><tr><td>Stock quantity per listing</td><td>1</td><td>Unlimited</td></tr><tr><td>Show list price / discount</td><td>—</td><td>✓</td></tr><tr><td>Business badge &amp; store name</td><td>—</td><td>✓</td></tr></table><p><button class="btn" id="bgo">${user()?'Go to seller dashboard':'Create a business account'}</button></p></div>`;
+ $('#bgo').onclick=()=>{location.hash=user()?'sell':'account';setTimeout(()=>{const b=$('#tUp');if(b){b.click();const r=$('[name=atype][value=business]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}},30)};
+}
+
+function renderPrices(){
+ const u=user(),rows=[...mine.filter(l=>u&&l.owner===u.email),...SEED.map(withP)];
+ $('#v-prices').innerHTML=`<div class="form" style="max-width:900px"><h1>Manage prices</h1><p class="seller">Change the selling price and the optional list price (shown crossed out as a discount). Changes apply straight away across the shop, cart and checkout.</p><div class="scroll"><table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="text-align:left;border-bottom:1px solid #ddd"><th style="padding:6px 4px">Phone</th><th>Price (Rs)</th><th>List price (Rs)</th></tr>${rows.map(p=>`<tr style="border-bottom:1px solid #eee"><td style="padding:6px 4px">${esc(p.brand)} ${esc(p.name)} <span class="seller">${p.storage} GB</span>${PO[p.id]?' <span class="iv">edited</span>':''}</td><td><input type="number" min="1000" data-pp="${esc(p.id)}" value="${p.price}" style="width:120px;padding:6px;border:1px solid #888;border-radius:4px" aria-label="Price"></td><td><input type="number" min="0" data-pl="${esc(p.id)}" value="${p.list||''}" placeholder="none" style="width:120px;padding:6px;border:1px solid #888;border-radius:4px" aria-label="List price"></td></tr>`).join('')}</table></div><div class="err" id="pErr"></div><p><button class="btn" id="pSave">Save all prices</button> <button class="btn g" id="pReset">Reset sample prices</button></p></div>`;
+ $('#pSave').onclick=()=>{let bad=0;$$('[data-pp]').forEach(i=>{const id=i.dataset.pp,v=+i.value,l=+($(`[data-pl="${CSS.escape(id)}"]`).value||0);if(!(v>=1000)){bad++;return}const m=mine.find(x=>x.id===id);if(m){m.price=v;m.list=l}else{const s=SEED.find(x=>x.id===id);if(s.price===v&&s.list===l)delete PO[id];else PO[id]={price:v,list:l}}});store.set('prices',PO);store.set('listings',mine);if(bad){$('#pErr').textContent=bad+' price(s) under Rs 1,000 were not saved.'}renderGrid();homeCards();renderPrices();toast('Prices saved')};
+ $('#pReset').onclick=()=>{PO={};store.set('prices',PO);renderGrid();renderPrices();toast('Sample prices restored')};
+}
+/* ===== REPAIRS ===== */
+const RSV=[['screen','Screen replacement',6000,'1–2 hours'],['battery','Battery replacement',3500,'45 minutes'],['port','Charging port repair',2500,'1 hour'],['camera','Camera repair',4500,'1–2 hours'],['back','Back glass replacement',5000,'2–3 hours'],['water','Water damage treatment',3000,'1–2 days'],['audio','Speaker / microphone',2000,'1 hour'],['software','Software &amp; data recovery',1500,'Same day']];
+const RMULT={Apple:1.9,Samsung:1.5,Google:1.5,OnePlus:1.2,Xiaomi:1.1};
+const RSTEPS=['Booked','Device received','Diagnosing','Repairing','Ready for pickup','Completed'];
+const BRANCHES=['Karachi – Saddar','Karachi – Clifton','Lahore – Hall Road','Lahore – DHA','Islamabad – Blue Area','Rawalpindi – Saddar','Faisalabad – D Ground','Multan – Cantt','Peshawar – University Road'];
+const BRANDS=['Apple','Samsung','Google','OnePlus','Xiaomi','Vivo','Oppo','Realme','Infinix','Tecno','Nothing','Huawei','Honor','Motorola','Other'];
+let repairs=store.get('repairs',[]),vals=store.get('vals',[]);
+const rEst=(b,k)=>{const sv=RSV.find(x=>x[0]===k),m=RMULT[b]||1,base=sv[2]*m;return[Math.round(base/500)*500,Math.round(base*1.6/500)*500]};
+const trk=(steps,cur)=>`<ol class="trk">${steps.map((s,i)=>`<li class="${i<=steps.indexOf(cur)?'d':''}">${s}</li>`).join('')}</ol>`;
+function needLogin(back,el,msg){el.innerHTML+=`<div class="form" style="margin-top:14px;text-align:center"><p>${msg}</p><button class="btn" id="lgo">Sign in or create an account</button></div>`;$('#lgo').onclick=()=>{try{sessionStorage.pzNext=back}catch(x){}location.hash='account'}}
+function renderRepair(){
+ const u=user(),v=$('#v-repair'),mineR=repairs.filter(r=>u&&r.by===u.email);
+ v.innerHTML=`<div class="svpage"><div class="band2"><div><h1>Phone repair by Phonezar</h1><p>Trained technicians, genuine-grade parts and a 90-day repair warranty. Walk in to a Phonezar store or book free pickup in your city.</p></div><svg viewBox="0 0 300 170"><rect x="40" y="10" width="80" height="150" rx="14" fill="#131921" stroke="#febd69" stroke-width="3"/><path d="M55 30l25 40-15 15 30 50" stroke="#febd69" stroke-width="3" fill="none"/><g style="transform-origin:200px 85px;animation:floatY 3s ease-in-out infinite"><path d="M170 120l60-60" stroke="#e5735f" stroke-width="16" stroke-linecap="round"/><circle cx="236" cy="54" r="20" fill="none" stroke="#e5735f" stroke-width="10"/></g><circle cx="250" cy="140" r="16" fill="#5fd38d"/><path d="M242 140l6 6 11-12" stroke="#fff" stroke-width="4" fill="none"/></svg></div>
+ <div class="card"><h2 style="margin:0 0 4px;font-weight:400">1. What needs fixing?</h2><p class="seller">Starting prices for most phones. Flagship models cost more — you'll see your estimate below.</p>
+ <div class="rtiles">${RSV.map((r,i)=>`<button type="button" class="rtile ${i?'':'on'}" data-rs="${r[0]}"><b>${r[1]}</b><span>from ${pkr(r[2])} · ${r[3]}</span></button>`).join('')}</div>
+ <h2 style="margin:0 0 8px;font-weight:400">2. Book your repair</h2>
+ <form id="rf"><div class="two"><div class="fld"><label for="rB">Brand</label><select id="rB">${BRANDS.map(b=>`<option>${b}</option>`).join('')}</select></div><div class="fld"><label for="rM">Model</label><input id="rM" placeholder="e.g. iPhone 14 Pro" required></div></div>
+ <div class="est" id="rEst"></div>
+ <div class="fld"><label for="rD">Describe the problem</label><textarea id="rD" rows="2" placeholder="e.g. dropped it, screen cracked at the top, touch still works"></textarea></div>
+ <div class="fld"><label for="rP">Photos of the damage (optional, up to 3)</label><input id="rP" type="file" accept="image/*" multiple><div class="ph" id="rPh"></div></div>
+ <div class="fld"><label>How would you like to come in?</label><div class="seg" style="margin:0"><label><input type="radio" name="rmode" value="store" checked><span>Visit a Phonezar store<small>Most repairs done while you wait</small></span></label><label><input type="radio" name="rmode" value="pickup"><span>Free pickup &amp; drop<small>We collect and return your phone</small></span></label></div></div>
+ <div class="two"><div class="fld"><label for="rBr" id="rBrL">Store</label><select id="rBr">${BRANCHES.map(b=>`<option>${b}</option>`).join('')}</select></div><div class="fld hide" id="rAdW"><label for="rAd">Pickup address</label><input id="rAd" autocomplete="street-address"></div></div>
+ <div class="two"><div class="fld"><label for="rDt">Date</label><input id="rDt" type="date" required></div><div class="fld"><label for="rT">Time</label><select id="rT">${['10:00 – 12:00','12:00 – 14:00','14:00 – 16:00','16:00 – 18:00','18:00 – 20:00'].map(t=>`<option>${t}</option>`).join('')}</select></div></div>
+ <div class="fld"><label for="rPh2">Mobile number</label><input id="rPh2" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" value="${esc(u&&u.phone||'')}"></div>
+ <div class="err" id="rErr"></div><button class="btn w">Book repair</button></form></div>
+ ${u?`<h2 style="font-weight:400">Your repairs (${mineR.length})</h2>${mineR.length?mineR.map(r=>`<div class="req-card"><b>${esc(r.brand)} ${esc(r.model)}</b> — ${RSV.find(x=>x[0]===r.issue)[1]} <span class="pill ${r.status==='Completed'?'g':'o'}">${esc(r.status)}</span><div class="seller">${esc(r.id)} · ${r.mode==='store'?'At '+esc(r.branch):'Pickup from '+esc(r.addr)} · ${esc(r.date)} ${esc(r.slot)}</div>${trk(RSTEPS,r.status)}<div>Estimate ${pkr(r.est[0])} – ${pkr(r.est[1])}${r.quote?` · <b>Final quote ${pkr(r.quote)}</b>`:''}</div>${r.note?`<div class="seller">Technician: ${esc(r.note)}</div>`:''}</div>`).join(''):'<p class="seller">No repairs booked yet.</p>'}`:''}</div>`;
+ if(!u)needLogin('repair',v.firstElementChild,'Sign in to book a repair and track its progress.');
+ let issue='screen',photos=[];const d=new Date();d.setDate(d.getDate()+1);const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('#rDt').min=ds;$('#rDt').value=ds;
+ const est=()=>{const e=rEst($('#rB').value,issue);$('#rEst').innerHTML=`Estimated cost for <b style="font-size:inherit;color:inherit">${RSV.find(x=>x[0]===issue)[1]}</b> on ${esc($('#rB').value)}: <b>${pkr(e[0])} – ${pkr(e[1])}</b><div class="seller">Final price confirmed after the technician checks your phone. Free diagnosis.</div>`};est();
+ v.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{issue=b.dataset.rs;v.querySelectorAll('[data-rs]').forEach(x=>x.classList.toggle('on',x===b));est()});
+ $('#rB').onchange=est;
+ $$('[name=rmode]').forEach(r=>r.onchange=()=>{const p=$('[name=rmode]:checked').value==='pickup';$('#rAdW').classList.toggle('hide',!p);$('#rBrL').textContent=p?'Nearest store':'Store'});
+ $('#rP').onchange=e=>readImgs(e.target.files,3,a=>{photos=a;$('#rPh').innerHTML=a.map(x=>`<img src="${x}" alt="">`).join('')});
+ $('#rf').onsubmit=e=>{e.preventDefault();const er=$('#rErr'),uu=user();if(!uu){try{sessionStorage.pzNext='repair'}catch(x){}toast('Please sign in to book');location.hash='account';return}
+  const m=$('#rM').value.trim(),ph=$('#rPh2').value.trim(),mode=$('[name=rmode]:checked').value;if(!m)return er.textContent='Enter your phone model.';if(!/^0?3\d{2}[\s-]?\d{7}$/.test(ph.replace(/\s/g,''))&&ph.replace(/\D/g,'').length<10)return er.textContent='Enter a valid mobile number.';if(mode==='pickup'&&!$('#rAd').value.trim())return er.textContent='Enter the pickup address.';
+  const r={id:'RP-'+Date.now().toString().slice(-7),by:uu.email,name:uu.name,brand:$('#rB').value,model:m,issue,desc:$('#rD').value.trim(),photos,mode,branch:$('#rBr').value,addr:$('#rAd').value.trim(),date:$('#rDt').value,slot:$('#rT').value,phone:ph,est:rEst($('#rB').value,issue),status:'Booked',quote:0,note:'',at:Date.now()};
+  repairs.unshift(r);if(!store.set('repairs',repairs)){r.photos=[];store.set('repairs',repairs)}toast('Repair booked — '+r.id);renderRepair();scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
+}
+
+/* ===== VALUATION (photo inspection) ===== */
+const NEWP=[['iphone 17 pro max',489999],['iphone 17 pro',429999],['iphone air',379999],['iphone 17',309999],['iphone 16 pro max',449999],['iphone 16 pro',399999],['iphone 16',289999],['iphone 15 pro max',379999],['iphone 15 pro',339999],['iphone 15',249999],['iphone 14 pro max',329999],['iphone 14 pro',299999],['iphone 14',219999],['iphone 13',179999],['iphone 12',149999],['iphone 11',119999],['s26 ultra',429999],['s25 ultra',399999],['s24 ultra',349999],['s23 ultra',299999],['s25',259999],['s24',229999],['z fold7',519999],['z fold6',449999],['z flip7',279999],['z flip6',249999],['a56',109999],['a55',99999],['a36',89999],['pixel 10 pro',299999],['pixel 10',189999],['pixel 9 pro',249999],['pixel 9',179999],['pixel 8 pro',199999],['oneplus 15',229999],['oneplus 13',199999],['nothing phone (3)',179999],['xiaomi 17 pro',249999],['redmi note 14',64999]];
+const BBASE={Apple:160000,Samsung:110000,Google:120000,OnePlus:110000,Xiaomi:60000,Nothing:90000,Vivo:60000,Oppo:60000,Realme:45000,Infinix:35000,Tecno:35000,Huawei:70000,Honor:60000,Motorola:50000,Other:40000};
+const FAULTS=[['screen','Cracked or damaged screen'],['back','Cracked back glass'],['bio','Face ID / fingerprint not working'],['cam','Camera fault'],['audio','Speaker / mic fault'],['charge','Charging problem'],['water','Water damage'],['dead','Phone does not turn on']];
+const SLOTS=[['front','Front (screen off)',1],['back','Back',1],['sides','Sides & frame',1],['on','Screen on (About / Settings page)',1],['box','Box / IMEI label',0],['dmg','Any damage close-up',0]];
+function vEst(f){
+ const m=(f.model||'').toLowerCase(),hit=NEWP.find(([k])=>m.includes(k)),base=hit?hit[1]:BBASE[f.brand]||40000;
+ let k=f.age<=6?0.72:f.age<=12?0.64:f.age<=24?0.52:f.age<=36?0.42:0.33;
+ k*={'Like new':1,'Good':.9,'Fair':.78,'Poor':.6}[f.cond]||.85;
+ if(f.batt&&f.batt<80)k*=.88;else if(f.batt&&f.batt<85)k*=.94;
+ if(!f.pta)k*=.7;k*=Math.pow(.86,f.faults.length);if(f.faults.includes('dead'))k*=.5;if(f.box)k*=1.03;
+ k*={64:.94,128:1,256:1.06,512:1.12,1024:1.18}[f.storage]||1;
+ const mid=base*k;return[Math.max(1000,Math.round(mid*.9/500)*500),Math.max(1500,Math.round(mid*1.06/500)*500),!!hit];
+}
+const VST={'Under inspection':'o','Valued':'g','Sold to Phonezar':'g','Listed for sale':'g','Declined':'r'};
+function renderValuation(){
+ const u=user(),v=$('#v-valuation'),mv=vals.filter(x=>u&&x.by===u.email),ph={};
+ v.innerHTML=`<div class="svpage"><div class="band2"><div><h1>What is your phone worth?</h1><p>Upload clear photos and a few details. A Phonezar inspector checks them and sends you the market value, usually within 24 hours. Then sell to Phonezar for cash or list it on the marketplace.</p></div><svg viewBox="0 0 300 170"><rect x="50" y="12" width="78" height="146" rx="14" fill="#2c3e5c" stroke="#fff6" stroke-width="2"/><g style="animation:floatY 3.4s ease-in-out infinite"><circle cx="170" cy="78" r="38" fill="none" stroke="#febd69" stroke-width="10"/><path d="M196 106l34 34" stroke="#febd69" stroke-width="12" stroke-linecap="round"/></g><rect x="200" y="20" width="84" height="40" rx="8" fill="#fff"/><text x="242" y="47" font-size="18" font-family="Arial" font-weight="700" text-anchor="middle" fill="#067d62">Rs ✓</text></svg></div>
+ <div class="steps3"><div><b>1. Upload photos</b><span>Four required angles plus details about condition.</span></div><div><b>2. Phonezar inspects</b><span>An inspector reviews your photos and checks market prices.</span></div><div><b>3. Get your value</b><span>Sell to Phonezar with free pickup, or list it yourself at that price.</span></div></div>
+ <div class="card"><form id="vf"><h2 style="margin:0 0 10px;font-weight:400">Phone details</h2>
+ <div class="two"><div class="fld"><label for="vB">Brand</label><select id="vB">${BRANDS.map(b=>`<option>${b}</option>`).join('')}</select></div><div class="fld"><label for="vM">Model</label><input id="vM" placeholder="e.g. iPhone 15 Pro" required></div></div>
+ <div class="two"><div class="fld"><label for="vS">Storage</label><select id="vS">${[64,128,256,512,1024].map(s=>`<option value="${s}" ${s===128?'selected':''}>${s>=1024?'1 TB':s+' GB'}</option>`).join('')}</select></div><div class="fld"><label for="vA">How old is it?</label><select id="vA"><option value="6">Under 6 months</option><option value="12" selected>6–12 months</option><option value="24">1–2 years</option><option value="36">2–3 years</option><option value="48">Over 3 years</option></select></div></div>
+ <div class="two"><div class="fld"><label for="vC">Overall condition</label><select id="vC"><option>Like new</option><option selected>Good</option><option>Fair</option><option>Poor</option></select></div><div class="fld"><label for="vBt">Battery health % (if known)</label><input id="vBt" type="number" min="1" max="100" inputmode="numeric" placeholder="e.g. 88"></div></div>
+ <div class="chk" style="margin-bottom:10px"><label><input type="checkbox" id="vPta" checked>PTA approved</label><label><input type="checkbox" id="vBox">Original box &amp; charger</label></div>
+ <p style="margin:6px 0 4px;font-weight:700;font-size:13px">Any faults?</p><div class="chk">${FAULTS.map(f=>`<label><input type="checkbox" name="vf" value="${f[0]}">${f[1]}</label>`).join('')}</div>
+ <h2 style="margin:16px 0 4px;font-weight:400">Photos for inspection</h2><p class="seller" style="margin-top:0">Use good light and wipe the phone first. <span class="req">*</span> = required.</p>
+ <div class="slots">${SLOTS.map(s=>`<label class="slot" id="sl-${s[0]}"><input type="file" accept="image/*" data-slot="${s[0]}" aria-label="${s[1]}"><span class="lb">${s[1]}${s[2]?' <span class="req">*</span>':''}<br><small>Tap to add</small></span></label>`).join('')}</div>
+ <div class="est" id="vEst"></div>
+ <div class="fld"><label for="vN">Anything else the inspector should know?</label><textarea id="vN" rows="2"></textarea></div>
+ <div class="err" id="vErr"></div><button class="btn w">Submit for inspection</button></form></div>
+ ${u?`<h2 style="font-weight:400">Your valuations (${mv.length})</h2>${mv.length?mv.map(x=>`<div class="req-card"><b>${esc(x.brand)} ${esc(x.model)}</b>, ${x.storage>=1024?'1 TB':x.storage+' GB'} <span class="pill ${VST[x.status]||''}">${esc(x.status)}</span><div class="seller">${esc(x.id)} · submitted ${fmtD(x.at)} · indicative ${pkr(x.est[0])} – ${pkr(x.est[1])}</div><div class="ph" style="margin-top:6px">${x.photos.map(p=>`<img src="${p.src}" alt="${esc(p.label)}" data-zoom>`).join('')}</div>${x.value?`<div class="offer">Phonezar market value<br><b class="v">${pkr(x.value)}</b>${x.note?`<div class="seller">Inspector: ${esc(x.note)}</div>`:''}${x.status==='Valued'?`<p style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0"><button class="btn o" data-vsell="${esc(x.id)}">Sell to Phonezar for ${pkr(x.value)}</button><button class="btn" data-vlist="${esc(x.id)}">List on marketplace</button><button class="btn g" data-vdec="${esc(x.id)}">No thanks</button></p>`:''}</div>`:x.status==='Under inspection'?'<p class="seller">An inspector is reviewing your photos. You will see the market value here.</p>':''}</div>`).join(''):'<p class="seller">No valuations yet.</p>'}`:''}</div>`;
+ if(!u)needLogin('valuation',v.firstElementChild,'Sign in to submit your phone for inspection and receive Phonezar\'s market value.');
+ const form=()=>({brand:$('#vB').value,model:$('#vM').value.trim(),storage:+$('#vS').value,age:+$('#vA').value,cond:$('#vC').value,batt:+$('#vBt').value||0,pta:$('#vPta').checked,box:$('#vBox').checked,faults:$$('[name=vf]:checked').map(i=>i.value)});
+ const est=()=>{const f=form(),e=vEst(f);$('#vEst').innerHTML=`Indicative estimate: <b>${pkr(e[0])} – ${pkr(e[1])}</b><div class="seller">${e[2]?'Based on current prices for this model.':'Model not in our price list yet — based on typical prices for this brand.'} Phonezar's final market value comes after photo inspection.</div>`};est();
+ $('#vf').addEventListener('input',est);$('#vf').addEventListener('change',e=>{const sl=e.target.dataset&&e.target.dataset.slot;if(sl){$('#vErr').textContent=''}if(sl)readImgs(e.target.files,1,a=>{if(!a[0])return;ph[sl]=a[0];const box=$('#sl-'+sl);box.classList.add('ok');box.querySelector('img')?.remove();box.insertAdjacentHTML('afterbegin',`<img src="${a[0]}" alt="">`);box.querySelector('small').textContent='Tap to change'})});
+ $('#vf').onsubmit=e=>{e.preventDefault();const er=$('#vErr'),uu=user();if(!uu){try{sessionStorage.pzNext='valuation'}catch(x){}toast('Please sign in first');location.hash='account';return}
+  const f=form();if(!f.model)return er.textContent='Enter your phone model.';const miss=SLOTS.filter(s=>s[2]&&!ph[s[0]]).map(s=>s[1]);if(miss.length)return er.textContent='Please add these photos: '+miss.join(', ')+'.';
+  const x={id:'VL-'+Date.now().toString().slice(-7),by:uu.email,name:uu.name,...f,note2:$('#vN').value.trim(),photos:SLOTS.filter(s=>ph[s[0]]).map(s=>({label:s[1],src:ph[s[0]]})),est:vEst(f).slice(0,2),status:'Under inspection',value:0,note:'',at:Date.now()};
+  vals.unshift(x);if(!store.set('vals',vals)){vals.shift();return er.textContent='Your browser storage is full. Remove an old valuation or use smaller photos.'}toast('Sent for inspection — '+x.id);renderValuation();scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
+}
+document.addEventListener('click',e=>{
+ const z=e.target.closest('[data-zoom]');if(z){modal(`<img src="${z.src}" alt="" style="width:100%;border-radius:6px"><p style="margin:8px 0 0">${esc(z.alt)}</p><button class="btn g w" data-close style="margin-top:8px">Close</button>`);return}
+ const t=e.target.closest('[data-vsell],[data-vlist],[data-vdec]');if(!t)return;const id=t.dataset.vsell||t.dataset.vlist||t.dataset.vdec,x=vals.find(v=>v.id===id),u=user();if(!x||!u)return;
+ if(t.dataset.vsell){x.status='Sold to Phonezar';toast('Done! A Phonezar rider will contact you to collect the phone and pay '+pkr(x.value))}
+ else if(t.dataset.vlist){const biz=u.type==='business';mine.unshift({id:'u'+Date.now(),owner:u.email,brand:x.brand,name:x.model+' (Used – Phonezar inspected)',cond:'used',grade:x.cond,storage:x.storage,color:'—',price:x.value,list:0,rating:0,reviews:0,seller:biz?u.company:u.name.split(' ')[0]+' '+((u.name.split(' ')[1]||'')[0]||'')+'.',stype:u.type,desc:'Photo-inspected by Phonezar, Market value '+pkr(x.value)+(x.pta?', PTA approved':''),qty:1,bids:true,photos:x.photos.map(p=>p.src).slice(0,4),img:x.photos[0].src,added:Date.now(),active:true});store.set('listings',mine);x.status='Listed for sale';buildFilters();renderGrid();toast('Listed on the marketplace at '+pkr(x.value))}
+ else{x.status='Declined';toast('Valuation closed')}
+ store.set('vals',vals);renderValuation();
+});
+
+/* ===== PHONEZAR STAFF DESK ===== */
+let staffTab='vals';
+function renderStaff(){
+ const v=$('#v-staff');let ok=false;try{ok=sessionStorage.pzStaff==='1'}catch(x){}
+ if(!ok){v.innerHTML=`<div class="form" style="max-width:420px"><h1>Phonezar staff desk</h1><p class="seller">Inspectors and technicians sign in here to value phones and update repairs.</p><form id="stf"><div class="fld"><label for="stP">Staff PIN</label><input id="stP" type="password" inputmode="numeric" autocomplete="off"></div><div class="err" id="stE"></div><button class="btn w">Open desk</button></form><p class="seller">Demo PIN: 1234 (change it before going live).</p></div>`;
+  $('#stf').onsubmit=e=>{e.preventDefault();if($('#stP').value==='1234'){try{sessionStorage.pzStaff='1'}catch(x){}renderStaff()}else $('#stE').textContent='Wrong PIN.'};return}
+ const pv=vals.filter(x=>x.status==='Under inspection').length,pr=repairs.filter(r=>r.status!=='Completed').length;
+ v.innerHTML=`<div class="svpage"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h1 style="font-weight:400;margin:0">Phonezar staff desk</h1><button class="btn g" id="stOut">Lock desk</button></div>
+ <div class="tabs" style="margin-top:12px"><button class="${staffTab==='vals'?'on':''}" data-st="vals">Valuations (${pv} waiting)</button><button class="${staffTab==='rep'?'on':''}" data-st="rep">Repairs (${pr} open)</button></div>
+ ${staffTab==='vals'?(vals.length?vals.map(x=>`<div class="req-card"><b>${esc(x.brand)} ${esc(x.model)}</b>, ${x.storage>=1024?'1 TB':x.storage+' GB'} <span class="pill ${VST[x.status]||''}">${esc(x.status)}</span><div class="seller">${esc(x.id)} · ${esc(x.name)} · ${fmtD(x.at)}</div><div style="font-size:14px;margin:6px 0">Condition <b>${esc(x.cond)}</b> · battery ${x.batt?x.batt+'%':'not given'} · age ${x.age<=6?'under 6 mo':x.age<=12?'6–12 mo':x.age<=24?'1–2 yr':x.age<=36?'2–3 yr':'3+ yr'} · ${x.pta?'PTA approved':'<b class="req">Not PTA</b>'} · ${x.box?'with box':'no box'}<br>Faults: ${x.faults.length?x.faults.map(f=>esc(FAULTS.find(z=>z[0]===f)[1])).join(', '):'none reported'}${x.note2?`<br>Customer note: ${esc(x.note2)}`:''}</div><div class="ph">${x.photos.map(p=>`<img src="${p.src}" alt="${esc(p.label)}" title="${esc(p.label)}" data-zoom>`).join('')}</div><div class="seller" style="margin-top:6px">System estimate ${pkr(x.est[0])} – ${pkr(x.est[1])}</div>${x.status==='Under inspection'||x.status==='Valued'?`<div class="two" style="margin-top:8px"><div class="fld"><label for="sv-${esc(x.id)}">Market value (Rs)</label><input id="sv-${esc(x.id)}" type="number" min="1000" value="${x.value||Math.round((x.est[0]+x.est[1])/2/500)*500}"></div><div class="fld"><label for="sn-${esc(x.id)}">Note to customer</label><input id="sn-${esc(x.id)}" value="${esc(x.note)}" placeholder="e.g. light scratches on frame"></div></div><button class="btn" data-sval="${esc(x.id)}">${x.value?'Update value':'Send valuation'}</button>`:x.value?`<div>Valued at <b>${pkr(x.value)}</b></div>`:''}</div>`).join(''):'<p class="seller">No valuation requests yet.</p>')
+ :(repairs.length?repairs.map(r=>`<div class="req-card"><b>${esc(r.brand)} ${esc(r.model)}</b> — ${RSV.find(z=>z[0]===r.issue)[1]} <span class="pill ${r.status==='Completed'?'g':'o'}">${esc(r.status)}</span><div class="seller">${esc(r.id)} · ${esc(r.name)} · ${esc(r.phone)} · ${r.mode==='store'?esc(r.branch):'Pickup: '+esc(r.addr)} · ${esc(r.date)} ${esc(r.slot)}</div>${r.desc?`<div style="font-size:14px">${esc(r.desc)}</div>`:''}${r.photos.length?`<div class="ph">${r.photos.map(p=>`<img src="${p}" alt="Damage photo" data-zoom>`).join('')}</div>`:''}<div class="two" style="margin-top:8px"><div class="fld"><label for="rs-${esc(r.id)}">Status</label><select id="rs-${esc(r.id)}">${RSTEPS.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></div><div class="fld"><label for="rq-${esc(r.id)}">Final quote (Rs)</label><input id="rq-${esc(r.id)}" type="number" min="0" value="${r.quote||''}" placeholder="${r.est[0]}–${r.est[1]}"></div></div><div class="fld"><label for="rn-${esc(r.id)}">Technician note</label><input id="rn-${esc(r.id)}" value="${esc(r.note)}"></div><button class="btn" data-srep="${esc(r.id)}">Update repair</button></div>`).join(''):'<p class="seller">No repair bookings yet.</p>')}</div>`;
+ $('#stOut').onclick=()=>{try{delete sessionStorage.pzStaff}catch(x){}renderStaff()};
+ v.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{staffTab=b.dataset.st;renderStaff()});
+ v.querySelectorAll('[data-sval]').forEach(b=>b.onclick=()=>{const x=vals.find(z=>z.id===b.dataset.sval),val=+$('#sv-'+CSS.escape(x.id)).value;if(!(val>=1000)){toast('Enter a value of at least Rs 1,000');return}x.value=val;x.note=$('#sn-'+CSS.escape(x.id)).value.trim();x.status='Valued';store.set('vals',vals);toast('Valuation sent to '+x.name);renderStaff()});
+ v.querySelectorAll('[data-srep]').forEach(b=>b.onclick=()=>{const r=repairs.find(z=>z.id===b.dataset.srep);r.status=$('#rs-'+CSS.escape(r.id)).value;r.quote=+$('#rq-'+CSS.escape(r.id)).value||0;r.note=$('#rn-'+CSS.escape(r.id)).value.trim();store.set('repairs',repairs);toast('Repair updated');renderStaff()});
+}
+
+/* modal + header */
+function modal(h){$('#mbody').innerHTML=h;$('#modal').classList.remove('hide')}
+function closeModal(){$('#modal').classList.add('hide')}
+$('#modal').onclick=e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()};
+function hdr(){const u=user();$('#hiName').textContent=u?u.name.split(' ')[0]:'sign in';saveCart();$('#locTxt').textContent=store.get('loc','Karachi')}
+$('#acctBtn').onclick=()=>location.hash='account';
+$('#locBtn').onclick=()=>{modal(`<h3 style="margin-top:0">Choose your location</h3><div class="fld"><label for="lc">City</label><select id="lc">${['Karachi','Lahore','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Hyderabad','Sialkot'].map(c=>`<option>${c}</option>`).join('')}</select></div><button class="btn w" id="lok">Done</button>`);$('#lc').value=$('#locTxt').textContent;$('#lok').onclick=()=>{store.set('loc',$('#lc').value);hdr();closeModal()}};
+$('#totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* global clicks */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){e.stopPropagation();addCart(a.dataset.add,a.hasAttribute('data-useq')?+$('#pq').value:1);return}
+ const rm=e.target.closest('[data-rm]');if(rm){cart=cart.filter(c=>c.id!==rm.dataset.rm);saveCart();renderCart();return}
+ if(e.target.id==='chk'){checkout();return}
+ const th=e.target.closest('[data-thumb]');if(th){$('#bigI').src=th.src;return}
+ const h=e.target.closest('[data-h]');if(h){location.hash=h.dataset.h;return}
+ const f=e.target.closest('[data-f],[data-b]');if(f){Object.assign(F,{q:'',cond:[],brand:[],deals:false,cat:''});if(f.dataset.b)F.brand=[f.dataset.b];else if(f.dataset.f==='deals')F.deals=true;else if(f.dataset.f==='acc')F.cat='acc';else{F.cond=[f.dataset.f];F.cat='phone'}if(location.hash&&location.hash!=='#home')location.hash='home';syncF();renderGrid();setTimeout(()=>$('.bar').scrollIntoView({behavior:'smooth'}),60);return}
+ const p=e.target.closest('[data-id]');if(p){location.hash='p-'+p.dataset.id}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.cq){const c=cart.find(x=>x.id===e.target.dataset.cq);c.q=+e.target.value;saveCart();renderCart()}});
+
+/* router */
+function route(){
+ const h=location.hash.slice(1)||'home',views=['home','product','cart','orders','account','sell','business','prices','repair','valuation','staff'];
+ const v=h.startsWith('p-')?'product':views.includes(h)?h:'home';
+ views.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+ if(v==='product')renderProduct(h.slice(2));else{({cart:renderCart,orders:renderOrders,account:renderAccount,sell:renderSell,business:renderBusiness,prices:renderPrices,repair:renderRepair,valuation:renderValuation,staff:renderStaff,home:homeCards})[v]();if(v!=='home')scrollTo(0,0)}
+}
+addEventListener('hashchange',route);
+/* if a photo file is missing, fall back to the drawn phone */
+document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||im.dataset.fb)return;im.dataset.fb=1;const p=all().find(x=>x.img===im.getAttribute('src'));if(p&&p.svg)im.src=p.svg},true);
+/* animations: scroll reveal, view fade, cart bounce */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');
