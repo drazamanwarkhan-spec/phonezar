@@ -660,4 +660,20 @@ function route(){
  const h=location.hash.slice(1)||'home',views=['home','product','cart','orders','account','sell','business','prices','repair','valuation','staff'];
  const v=h.startsWith('p-')?'product':views.includes(h)?h:'home';
  views.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
- if(v==='product')renderProduct(h.slice(2));else{({cart:renderCart,orders:renderOrders,account:renderAccount,sell:renderSell,business:renderBusiness,prices:renderPri
+ if(v==='product')renderProduct(h.slice(2));else{({cart:renderCart,orders:renderOrders,account:renderAccount,sell:renderSell,business:renderBusiness,prices:renderPrices,repair:renderRepair,valuation:renderValuation,staff:renderStaff,home:homeCards})[v]();if(v!=='home')scrollTo(0,0)}
+}
+addEventListener('hashchange',route);
+/* if a photo file is missing, fall back to the drawn phone */
+document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||im.dataset.fb)return;im.dataset.fb=1;const p=all().find(x=>x.img===im.getAttribute('src'));if(p&&p.svg)im.src=p.svg},true);
+/* animations: scroll reveal, view fade, cart bounce */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
+const reveal=()=>{$$('.pc:not(.rv):not([data-shown]),.cards .card:not(.rv):not([data-shown]),.svc a:not(.rv):not([data-shown]),.ci:not(.rv):not([data-shown])').forEach((el,i)=>{el.dataset.shown=1;el.classList.add('rv');el.style.setProperty('--d',(i%6)*60+'ms');io?io.observe(el):el.classList.add('in')})};
+document.addEventListener('animationend',e=>{const t=e.target;if(t.classList&&t.classList.contains('rv')&&e.animationName==='rise'){t.classList.remove('rv','in');t.style.removeProperty('--d')}});
+const mo=new MutationObserver(reveal);mo.observe(document.body,{childList:true,subtree:true});
+addEventListener('hashchange',()=>{const v=$$('main,.page').find(x=>!x.classList.contains('hide'));if(v){v.classList.remove('vin');void v.offsetWidth;v.classList.add('vin')}});
+hdr();buildFilters();homeCards();renderGrid();route();reveal();
+setInterval(()=>{$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&r.width)el.classList.add('in')})},1200);
+}
+</script>
+</body>
+</html>
